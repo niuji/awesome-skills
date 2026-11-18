@@ -1,7 +1,7 @@
 ---
 name: ambitious
 description: 按 Felix Rieseberg 的「高度、深度、广度」三种野心，把一个普通任务改写成更有野心的版本，先出方案、等确认再动手。用户输入 /ambitious 时使用。
-argument-hint: [你的任务]
+argument-hint: "[你的任务]"
 disable-model-invocation: true
 ---
 
