@@ -1,0 +1,14 @@
+ambitious/SKILL.md
+  h_fd8cb073a63a42 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.52-trip",
+  "base_commit_sha": "b860119e5f2aac39fde36809bd329203cf94ca0a",
+  "prompts": {},
+  "humans": {
+    "h_fd8cb073a63a42": {
+      "author": "yxjiang <yxjiang@trip.com>"
+    }
+  }
+}
