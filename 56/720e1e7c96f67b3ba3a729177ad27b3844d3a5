@@ -1,0 +1,25 @@
+paper-motion/SKILL.md
+  s_9923c68d00ec92::t_02716e1c65bc70 3,16,54,67
+paper-motion/references/explain.md
+  s_9923c68d00ec92::t_02716e1c65bc70 3,21,25,31,33,38-39,41,83,94
+paper-motion/agents/openai.yaml
+  s_9923c68d00ec92::t_02716e1c65bc70 3
+paper-motion/assets/paper-motion.html
+  s_9923c68d00ec92::t_156598ad9581e4 114,147,291-293,564,821,824,839
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "56720e1e7c96f67b3ba3a729177ad27b3844d3a5",
+  "prompts": {},
+  "sessions": {
+    "s_9923c68d00ec92": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b5db-e8fe-7e10-9473-57f6f80fccb8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yxjiang <yxjiang@trip.com>"
+    }
+  }
+}
