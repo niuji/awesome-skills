@@ -52,7 +52,6 @@
       "emphasis": 1
     }
   ],
-  "layout": "compact",
   "timeline": {
     "frameMs": 60,
     "intro": 0.6,

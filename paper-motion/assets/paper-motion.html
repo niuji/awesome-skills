@@ -183,7 +183,6 @@ function normalize(d){
   return d;
 }
 function validateTiming(d){
-  if(has(d,'layout'))check(['standard','compact'].includes(d.layout),'layout 需要 standard 或 compact');
   if(!has(d,'timeline'))return;
   const a=d.timeline;
   check(a&&typeof a==='object'&&!Array.isArray(a),'timeline 需要对象');
@@ -193,7 +192,7 @@ function validateTiming(d){
   }
   if(has(a,'frameMs'))check(Number.isInteger(a.frameMs)&&a.frameMs%10===0&&a.frameMs>=20&&a.frameMs<=500,'frameMs 应为 20 至 500 之间的 10 的倍数');
 }
-// All positions and GIF delays use centiseconds. Layout never determines a playback mode.
+// All positions and GIF delays use centiseconds.
 function timeline(d){
   const options=d.timeline||{},tasks=d.rows.some(r=>r.type==='task');
   const explain=isLesson(d)||tasks,explicit=d.rows.some(r=>has(r,'delay')||has(r,'duration'));
@@ -251,6 +250,7 @@ function validate(d){
   check(d&&typeof d==='object'&&!Array.isArray(d),'请提供一个 JSON 对象');
   keys(d,['title','badge','source','theme','rows','mode','timeline','layout'],'根节点');
   validateTiming(d);
+  if(has(d,'layout'))check(d.layout==='standard','layout 仅支持 standard，普通项目可省略此字段');
   if(has(d,'mode'))check(d.mode==='explain','mode 只接受 explain，普通项目请省略');
   str(d.title,'标题');
   for(const k of ['badge','source'])if(has(d,k))str(d[k],k,true);
@@ -286,16 +286,14 @@ const fontFamily='"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",
 function painter(canvas,d){
   validate(normalize(d));
   const time=timeline(d),{explain,N}=time;
-  const compact=d.layout==='compact'&&!explain;
-  const rowY=j=>compact?175+149*j:175+150*j;
+  const rowY=j=>175+150*j;
   const hasSource=Boolean(d.source?.trim());
   const progressY=111+150*d.rows.length+(explain||hasSource?0:31);
   // Leave 28 px below the 9 px track, plus room for an optional source.
   const H=explain?progressY+37+(hasSource?42:0):209+150*d.rows.length;
   if(canvas.height!==H)canvas.height=H;
   const c=canvas.getContext('2d',{willReadFrequently:true});
-  const paletteColors=compact&&(!d.theme||d.theme==='paper')?
-    ['#f9f7f4','#fcfcfc','#1b1814','#655e55','#dfd5c5','#e7dfd3','#2e6b5e','#c85931','#e4f0ec','#f0ebe4']:colors[d.theme||'paper'];
+  const paletteColors=colors[d.theme||'paper'];
   const [paper,card,ink,muted,border,track,green,orange,tint,tag]=paletteColors;
   c.lineJoin=c.lineCap='round';
   function rr(x,y,w,h,r,fill,stroke,lw=2,dash=[]){
@@ -361,7 +359,7 @@ function painter(canvas,d){
     text(d.title,52,63,edge-52,40,ink,700,'left',27);
     d.rows.forEach((r,i)=>{
       const y=rowY(i);
-      rr(52,y-65,compact?(r.type==='compare'?872:922):976,130,23,card,border,1.8);
+      rr(52,y-65,976,130,23,card,border,1.8);
       icon(r.icon||'doc',110,y);
       if(r.type==='task'){
         text(r.label,152,y-17,207,28,ink,700,'left',20);
@@ -369,41 +367,38 @@ function painter(canvas,d){
       }else if(explain){
         text(r.label,152,y-(r.subtitle?17:0),214,28,ink,700,'left',20);
         if(r.subtitle)text(r.subtitle,152,y+22,214,20,muted,500,'left',16);
-      }else text(r.label,compact?167:161,y,compact?244:256,29,ink,700,'left',21);
+      }else text(r.label,161,y,256,29,ink,700,'left',21);
     });
-    rr(52,progressY,976,9,5,compact?border:track);
+    rr(52,progressY,976,9,5,track);
     if(hasSource){
       const dividerY=progressY+25;
       line([[52,dividerY],[1028,dividerY]],border,1.5);
-      text(d.source,52,H-(explain?28:41),976,explain?18:compact?22:21,muted,400,'left',16);
+      text(d.source,52,H-(explain?28:41),976,explain?18:21,muted,400,'left',16);
     }
   });
   function row(r,y,t){
-    const x=compact?406:446,w=544,p=ease(t);
+    const x=446,w=544,p=ease(t);
     if(r.type==='compare'){
       const max=Math.max(...r.values)||1;
       const vs=r.values.map(v=>v+(r.unit||''));
       const nw=Math.min(145,Math.max(78,...r.names.map(s=>measure(s,25,500))));
       const vw=Math.min(170,Math.max(80,...vs.map(s=>measure(s,26,700))));
-      const bw=compact?306:w-nw-vw-36;
-      const left=compact?506:x+nw+18;
+      const bw=w-nw-vw-36,left=x+nw+18,h=26;
       r.values.forEach((v,j)=>{
-        const yy=compact?y-24.5+49*j:y-24+48*j,color=j?orange:green;
-        const h=compact?27:26;
-        text(r.names[j],left-18,yy,compact?80:nw,compact?26:25,muted,500,'right');
+        const yy=y-24+48*j,color=j?orange:green;
+        text(r.names[j],left-18,yy,nw,25,muted,500,'right');
         rr(left,yy-h/2,bw,h,14,track);
-        const fill=compact?bw*v/max*p:bw*v/max*ease((t-j*.12)/.88);
-        rr(left,yy-h/2,bw*v/max<20?fill:Math.max(compact?20:0,fill),h,14,color);
-        text(vs[j],left+bw+18,yy,compact?80:vw,compact?27:26,color,700);
+        const fill=bw*v/max*ease((t-j*.12)/.88);
+        rr(left,yy-h/2,fill,h,14,color);
+        text(vs[j],left+bw+18,yy,vw,26,color,700);
       });
     }else if(r.type==='progress'||r.type==='metric'){
       const isPct=r.type==='progress';
-      const l=compact?506:x+36,bw=compact?372:w-72,h=compact?29:26;
+      const l=x+36,bw=w-72,h=26;
       rr(l,y-31,bw,h,15,track);
-      // Snap the compact reveal to whole pixels so its last increment survives GIF quantization.
-      const reveal=compact?Math.max(21,Math.floor(bw*(1-(1-t)**3.1))):bw*(.04+.96*p);
+      const reveal=bw*(.04+.96*p);
       rr(l,y-31,isPct?bw*r.value/100*p:reveal,h,15,orange);
-      text(r.text+(isPct?'  '+r.value+'%':''),l,y+(compact?27:25),bw,compact?28:29,orange,700);
+      text(r.text+(isPct?'  '+r.value+'%':''),l,y+25,bw,29,orange,700);
     }else if(r.type==='trend'||r.type==='curve'){
       const pts=r.values||[0,1],min=Math.min(...pts),max=Math.max(...pts);
       function at(a){
@@ -411,32 +406,30 @@ function painter(canvas,d){
         const i=a*(pts.length-1),j=Math.floor(i);
         return min===max?.5:((pts[j]-min)+((pts[j+1]??pts[j])-pts[j])*(i-j))/(max-min);
       }
-      const l=compact?508.5:x+26,b=y+(compact?40:38),bw=compact?180:204,bh=compact?74:73;
+      const l=x+26,b=y+38,bw=204,bh=73;
       line([[l,b-bh-6],[l,b],[l+bw+4,b]],border,2.2);
-      const xy=a=>compact?[l+a*(bw-1),b-2.5-76*at(a)]:[l+5+a*(bw-5),b-5-(bh-6)*at(a)];
+      const xy=a=>[l+5+a*(bw-5),b-5-(bh-6)*at(a)];
       const count=r.type==='curve'?80:pts.length-1;
-      const q=compact?t*(1.82+t*(.4*t-1.22)):p;
       const points=[xy(0)];
-      for(let j=1;j<count*q;j++)points.push(xy(j/count));
-      points.push(xy(q));if(q>0)line(points,compact?orange:green,compact?4.5:4);
-      if(!compact)dot(...xy(q),5.5,orange);
-      text(r.text,compact?793:x+390,y,compact?192:300,28,ink,700,'center');
+      for(let j=1;j<count*p;j++)points.push(xy(j/count));
+      points.push(xy(p));if(p>0)line(points,green,4);
+      dot(...xy(p),5.5,orange);
+      text(r.text,x+390,y,300,28,ink,700,'center');
     }else if(r.type==='steps'){
-      const n=r.items.length,gap=compact?20:14,space=compact?437:w;
-      const extra=compact?11:0,sw=(space-gap*(n-1)-extra)/n;
-      let left=compact?506:x;
+      const n=r.items.length,gap=14,width=(w-gap*(n-1))/n;
+      let left=x;
       r.items.forEach((s,j)=>{
-        const selected=j===r.active,width=sw+(selected?extra:0);
+        const selected=j===r.active;
         const a=Math.max(0,1-Math.abs(t*(n+1)-j-1));
         const marked=j===r.emphasis,shade=marked?Math.sqrt(t):0;
-        const outline=selected?green:compact?track:border;
+        const outline=selected?green:border;
         rr(left,y-32.5,width,65,16,selected?tint:card,outline,selected?2.3:1.8,selected?[]:[7,6]);
         if(marked&&t>0){
           c.save();c.globalAlpha=.95*shade;
-          rr(left,y-32.5,width,65,16,null,selected?green:border,1.8+1.2*shade,selected?[]:[7,6]);
+          rr(left,y-32.5,width,65,16,null,outline,1.8+1.2*shade,selected?[]:[7,6]);
           c.restore();
         }
-        text(s,left+width/2,y,width-18,compact?27:26,selected?green:muted,selected?700:500,'center',17);
+        text(s,left+width/2,y,width-18,26,selected?green:muted,selected?700:500,'center',17);
         if(!has(r,'emphasis')&&a>0)rr(left+width/2-(width-36)*a/2,y+22,(width-36)*a,3,1.5,selected?green:orange);
         left+=width+gap;
       });
@@ -578,11 +571,11 @@ function painter(canvas,d){
       else if(has(animated,r.type))motionRow(r,y,t,live,part);
       else row(r,y,t);
     });
-    const progress=compact?i/N:time.classic?i/(N-1):at/time.total;
-    rr(52,progressY,976*progress,9,5,compact?orange:green);
+    const progress=time.classic?i/(N-1):at/time.total;
+    rr(52,progressY,976*progress,9,5,green);
   }
   for(const [j,r] of d.rows.entries()){
-    if(r.type==='generate')r.rounds.forEach((round,k)=>motionRow(r,175+150*j,(k+.85)/r.rounds.length,true,k));
+    if(r.type==='generate')r.rounds.forEach((round,k)=>motionRow(r,rowY(j),(k+.85)/r.rounds.length,true,k));
   }
   for(const ch of time.chapters){
     try{draw(ch.key)}catch(e){throw Error('时间轴 '+(time.frames[ch.key].at/100)+' 秒 · '+e.message)}
@@ -839,7 +832,6 @@ function editor(){
     field(meta,'右上角标签',d.badge,v=>d.badge=v);
     field(meta,'配色',d.theme||'paper',v=>d.theme=v,{paper:'暖白纸张',ink:'清透蓝',dusk:'深夜蓝'});
     field(form,'页脚来源（可留空）',d.source,v=>d.source=v);
-    field(form,'版式',d.layout||'standard',v=>d.layout=v,{standard:'标准',compact:'紧凑 · 普通信息图'});
     field(form,'演示版式',d.mode||'auto',v=>{if(v==='auto')delete d.mode;else d.mode=v},{auto:'自动识别',explain:'原理演示'});
     const options=el(form,'details');options.className='timing';
     el(options,'summary','时间轴设置');

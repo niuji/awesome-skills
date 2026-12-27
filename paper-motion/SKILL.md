@@ -51,7 +51,7 @@ node "ROOT/scripts/render.mjs" "ROOT/examples/transformer-multihead.json" -o "ou
 }
 ```
 
-`title` 和 `rows` 必填，`badge`、`source`、`theme` 可选。主题有 `paper`（默认暖白）、`ink`（浅蓝）、`dusk`（深色）。每行需要 `type` 和 `label`，图标 `icon` 可选。建议标题 18 个汉字以内，行标题 8 个字以内，全部文字为单行。画布宽 1080，高度按行数自动调整，普通信息图 4 行时为 809。普通信息图使用默认时间时每轮 75 帧、5.88 秒。可选 `"layout":"compact"` 使用紧凑版式。
+`title` 和 `rows` 必填，`badge`、`source`、`theme` 可选。主题有 `paper`（默认暖白）、`ink`（浅蓝）、`dusk`（深色）。每行需要 `type` 和 `label`，图标 `icon` 可选。建议标题 18 个汉字以内，行标题 8 个字以内，全部文字为单行。普通信息图统一使用标准版式，无需填写 `layout`。画布宽 1080，高度按行数自动调整，普通信息图 4 行时为 809。普通信息图使用默认时间时每轮 75 帧、5.88 秒。
 
 | type | 专用字段和含义 |
 | --- | --- |
