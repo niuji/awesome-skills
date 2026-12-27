@@ -1,0 +1,21 @@
+paper-motion/assets/paper-motion.html
+  s_516cbc7c172826::t_d20b2efc3cfd9c 291-292,294,375-379
+paper-motion/references/explain.md
+  s_516cbc7c172826::t_d20b2efc3cfd9c 41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "b31363facca3448ae2417d6e3540f0607a892017",
+  "prompts": {},
+  "sessions": {
+    "s_516cbc7c172826": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b55b-fd16-7e12-b876-0ea7f6591e91",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yxjiang <yxjiang@trip.com>"
+    }
+  }
+}
