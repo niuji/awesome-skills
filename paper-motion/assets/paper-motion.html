@@ -286,6 +286,9 @@ const fontFamily='"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",
 function painter(canvas,d){
   validate(normalize(d));
   const time=timeline(d),{explain,N}=time;
+  // Keep captions aligned across single-step, overlapping and idle frames.
+  const hasSteps=explain&&!time.tasks&&time.frames.some(f=>f.rows.filter(r=>r.live).length===1);
+  const captionX=hasSteps?201:52,captionWidth=1021-captionX;
   const compact=d.layout==='compact'&&!explain;
   const rowY=j=>compact?175+149*j:175+150*j;
   const H=209+150*d.rows.length+(explain&&d.source?42:0),progressY=explain?111+150*d.rows.length:H-(d.source?98:67);
@@ -576,25 +579,25 @@ function painter(canvas,d){
       else row(r,y,t);
     });
     if(explain){
-      const y=progressY+53,showClock=time.tasks||running.length!==1;
-      rr(52,y-22,128,44,22,tint);
-      center(showClock?(at/100).toFixed(2)+' s':'步骤 '+(chapter.row+1)+' / '+d.rows.length,116,y,116,showClock?23:19,green,700);
+      const y=progressY+53;
       let info=chapter.caption;
-      if(!info&&running.length===1&&!time.tasks){
-        const r=d.rows[chapter.row];info=r.subtitle||r.label;
+      if(hasSteps&&running.length===1){
+        rr(52,y-22,128,44,22,tint);
+        center('步骤 '+(chapter.row+1)+' / '+d.rows.length,116,y,116,19,green,700);
+        const r=d.rows[chapter.row];info=info||r.subtitle||r.label;
       }
       if(!info){
         if(!running.length)info=finished===d.rows.length?'已完成':'等待下一步';
         else info=(running.length>1?running.length+' 项同时执行':running[0]+'正在执行')+(finished?'，已完成 '+finished+' 项':'')+'。';
       }
-      text(info,201,y,820,22,ink,500,'left',17);
+      text(info,captionX,y,captionWidth,22,ink,500,'left',17);
     }
     const progress=compact?i/N:time.classic?i/(N-1):at/time.total;
     rr(52,progressY,976*progress,9,5,compact?orange:green);
   }
   // A shorter row can hide a later row's text during overlap. Validate all captions and rounds.
   for(const [j,r] of d.rows.entries()){
-    for(const s of r.captions||[])fit(s,820,22,17,500);
+    for(const s of r.captions||[])fit(s,captionWidth,22,17,500);
     if(r.type==='generate')r.rounds.forEach((round,k)=>motionRow(r,175+150*j,(k+.85)/r.rounds.length,true,k));
   }
   for(const ch of time.chapters){
