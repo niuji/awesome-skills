@@ -1,0 +1,21 @@
+paper-motion/assets/paper-motion.html
+  s_516cbc7c172826::t_80522c800184a9 195,253,289,296,362,370,372,376,380,386,388-389,391-393,397,399,401,409,411,414-417,419-420,422,425,429,432,574-575,578
+paper-motion/SKILL.md
+  s_516cbc7c172826::t_80522c800184a9 54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "be7e46d1d465942b89409498c6e72688eaffd52f",
+  "prompts": {},
+  "sessions": {
+    "s_516cbc7c172826": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b55b-fd16-7e12-b876-0ea7f6591e91",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yxjiang <yxjiang@trip.com>"
+    }
+  }
+}
