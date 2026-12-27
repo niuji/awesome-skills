@@ -1,6 +1,6 @@
 ---
 name: paper-motion
-description: "制作中文信息图、循环 GIF、静态 PNG 和可编辑 HTML。用每行的开始时间和持续时间安排同步、错峰或接续播放，支持任务进度、数据对比、原理演示、动态连线和分步讲解。Use for animated infographics, explainers and row timelines."
+description: "制作中文信息图、循环 GIF、静态 PNG 和可编辑 HTML。用每行的开始时间和持续时间安排同步、错峰或接续播放，支持任务进度、数据对比、原理演示、动态连线和分步演示。Use for animated infographics, explainers and row timelines."
 ---
 
 # 纸上动图
@@ -13,7 +13,7 @@ description: "制作中文信息图、循环 GIF、静态 PNG 和可编辑 HTML�
 
 ## 工作方式
 
-当用户要求演示原理、展示内部过程、解释算法如何运作时，先读 [原理演示指南](references/explain.md)，默认选 `"mode":"explain"`。用一个具体例子串联步骤，按需要选拆分、向量、定向连线、顺序传递或逐轮选择。每步配同步讲解。参考 [Transformer](examples/transformer.json) 和 [旁路缓存](examples/cache.json)。用户明确要普通数据卡片或提供了已有配置时尊重其选择。
+当用户要求演示原理、展示内部过程、解释算法如何运作时，先读 [原理演示指南](references/explain.md)，默认选 `"mode":"explain"`。用一个具体例子串联步骤，按需要选拆分、向量、定向连线、顺序传递或逐轮选择。需要在画面中解释步骤时，用卡片内的 `subtitle`。进度条下方仅保留可选的来源脚注。参考 [Transformer](examples/transformer.json) 和 [旁路缓存](examples/cache.json)。用户明确要普通数据卡片或提供了已有配置时尊重其选择。
 
 1. 从用户材料提炼一个清楚的标题和 1–6 行要点，一般 3–4 行。保留数值、单位、基准、时间和限定条件。缺少数据时选文字或阶段标签，勿补造数字、来源或品牌。不同口径分开画。只在使用示例数据时标明为示例。
 2. 在用户的输出目录创建 UTF-8 项目 JSON。下列命令中的 `ROOT` 指本文件所在的实际目录，执行时换成绝对路径。项目和成品均放在 Skill 目录外。
@@ -51,7 +51,7 @@ node "ROOT/scripts/render.mjs" "ROOT/examples/transformer-multihead.json" -o "ou
 }
 ```
 
-`title` 和 `rows` 必填，`badge`、`source`、`theme` 可选。主题有 `paper`（默认暖白）、`ink`（浅蓝）、`dusk`（深色）。每行需要 `type` 和 `label`，图标 `icon` 可选。建议标题 18 个汉字以内，行标题 8 个字以内，全部文字为单行。画布宽 1080，高度按行数自动调整，4 行时为 809。普通信息图使用默认时间时每轮 75 帧、5.88 秒。可选 `"layout":"compact"` 使用紧凑版式。
+`title` 和 `rows` 必填，`badge`、`source`、`theme` 可选。主题有 `paper`（默认暖白）、`ink`（浅蓝）、`dusk`（深色）。每行需要 `type` 和 `label`，图标 `icon` 可选。建议标题 18 个汉字以内，行标题 8 个字以内，全部文字为单行。画布宽 1080，高度按行数自动调整，普通信息图 4 行时为 809。普通信息图使用默认时间时每轮 75 帧、5.88 秒。可选 `"layout":"compact"` 使用紧凑版式。
 
 | type | 专用字段和含义 |
 | --- | --- |
@@ -64,4 +64,4 @@ node "ROOT/scripts/render.mjs" "ROOT/examples/transformer-multihead.json" -o "ou
 | task | 自动显示等待、进度和完成状态。可用 `delay` 和 `duration` 标记实测或示例时间。 |
 | note | `"text":"仅支持单卡验证"`。适合一句短结论。 |
 
-支持 `code`、`hourglass`、`chip`、`server`、`chart`、`clock`、`target`、`check`、`doc`、`bolt`、`layers`、`flow` 图标。讲解版式可混用以上卡片与五种原理演示组件。HTML 可修改每行时间，点击预览下方的时间条可跳到该行起点。
+支持 `code`、`hourglass`、`chip`、`server`、`chart`、`clock`、`target`、`check`、`doc`、`bolt`、`layers`、`flow` 图标。原理演示版式可混用以上卡片与五种原理演示组件。HTML 可修改每行时间，点击预览下方的时间条可跳到该行起点。

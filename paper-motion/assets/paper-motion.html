@@ -111,7 +111,7 @@ function validateMotion(r,id){
   }
   const index=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
   if(has(r,'subtitle'))str(r.subtitle,id+'副标题',true);
-  if(has(r,'captions'))labels(r.captions,1,5,'讲解');
+  if(has(r,'captions'))labels(r.captions,1,5,'章节备注');
   for(const k of ['delay','duration'])if(has(r,k)){
     check(Number.isFinite(r[k])&&r[k]>=(k==='delay'?0:.02)&&r[k]<=600,id+k+' 必须为有效秒数，duration 至少 0.02 秒');
   }
@@ -144,7 +144,7 @@ function validateMotion(r,id){
       labels(round.choices,2,4,'第 '+(j+1)+' 轮候选');
       check(index(round.pick,round.choices.length),tag+'所选候选越界，下标从 0 开始');
     });
-    check(!r.captions||r.captions.length===1||r.captions.length===r.rounds.length,id+'讲解请写一条，或每轮各写一条');
+    check(!r.captions||r.captions.length===1||r.captions.length===r.rounds.length,id+'章节备注请写一条，或每轮各写一条');
   }
   const parts=r.rounds?.length||r.captions?.length||1;
   if(has(r,'duration'))check(Math.round(r.duration*100)>=parts*2,id+'每个分段至少 0.02 秒');
@@ -286,12 +286,11 @@ const fontFamily='"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",
 function painter(canvas,d){
   validate(normalize(d));
   const time=timeline(d),{explain,N}=time;
-  // Keep captions aligned across single-step, overlapping and idle frames.
-  const hasSteps=explain&&!time.tasks&&time.frames.some(f=>f.rows.filter(r=>r.live).length===1);
-  const captionX=hasSteps?201:52,captionWidth=1021-captionX;
   const compact=d.layout==='compact'&&!explain;
   const rowY=j=>compact?175+149*j:175+150*j;
-  const H=209+150*d.rows.length+(explain&&d.source?42:0),progressY=explain?111+150*d.rows.length:H-(d.source?98:67);
+  const progressY=111+150*d.rows.length+(explain||d.source?0:31);
+  // Leave 28 px below the 9 px track, plus room for an optional source.
+  const H=explain?progressY+37+(d.source?42:0):209+150*d.rows.length;
   if(canvas.height!==H)canvas.height=H;
   const c=canvas.getContext('2d',{willReadFrequently:true});
   const paletteColors=compact&&(!d.theme||d.theme==='paper')?
@@ -562,12 +561,9 @@ function painter(canvas,d){
   }
   function draw(i){
     c.drawImage(base,0,0);
-    const {at,chapter,rows}=time.frames[i],running=[];
-    let finished=0;
+    const {at,rows}=time.frames[i];
     d.rows.forEach((r,j)=>{
       const y=rowY(j),{t,live,done,part}=rows[j];
-      if(live)running.push(r.label);
-      if(done)finished++;
       if(explain&&live){
         rr(52,y-65,976,130,23,null,green,2.6);
         if(r.type!=='task'){dot(384,y,10,tint);dot(384,y,5,orange)}
@@ -578,26 +574,10 @@ function painter(canvas,d){
       else if(has(animated,r.type))motionRow(r,y,t,live,part);
       else row(r,y,t);
     });
-    if(explain){
-      const y=progressY+53;
-      let info=chapter.caption;
-      if(hasSteps&&running.length===1){
-        rr(52,y-22,128,44,22,tint);
-        center('步骤 '+(chapter.row+1)+' / '+d.rows.length,116,y,116,19,green,700);
-        const r=d.rows[chapter.row];info=info||r.subtitle||r.label;
-      }
-      if(!info){
-        if(!running.length)info=finished===d.rows.length?'已完成':'等待下一步';
-        else info=(running.length>1?running.length+' 项同时执行':running[0]+'正在执行')+(finished?'，已完成 '+finished+' 项':'')+'。';
-      }
-      text(info,captionX,y,captionWidth,22,ink,500,'left',17);
-    }
     const progress=compact?i/N:time.classic?i/(N-1):at/time.total;
     rr(52,progressY,976*progress,9,5,compact?orange:green);
   }
-  // A shorter row can hide a later row's text during overlap. Validate all captions and rounds.
   for(const [j,r] of d.rows.entries()){
-    for(const s of r.captions||[])fit(s,captionWidth,22,17,500);
     if(r.type==='generate')r.rounds.forEach((round,k)=>motionRow(r,175+150*j,(k+.85)/r.rounds.length,true,k));
   }
   for(const ch of time.chapters){
@@ -838,10 +818,10 @@ function editor(){
       if(v.trim())r.emphasis=num(v)-1;else delete r.emphasis
     });
     const narration=el(box,'details');
-    el(narration,'summary','分步讲解');
+    el(narration,'summary','副标题与章节备注');
     narration.open=!!(r.captions||r.subtitle||has(animated,r.type));
     field(narration,'副标题（可留空）',r.subtitle,v=>{if(v)r.subtitle=v;else delete r.subtitle});
-    const lab=el(narration,'label',r.type==='generate'?'讲解（写一行或每轮一行）':'讲解（每行一段，最多五段）');
+    const lab=el(narration,'label',r.type==='generate'?'章节备注（不入画，写一行或每轮一行）':'章节备注（不入画，每行一段，最多五段）');
     const area=el(lab,'textarea');area.className='short';area.value=(r.captions||[]).join('\n');
     area.oninput=()=>{
       const a=area.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
@@ -856,7 +836,7 @@ function editor(){
     field(meta,'配色',d.theme||'paper',v=>d.theme=v,{paper:'暖白纸张',ink:'清透蓝',dusk:'深夜蓝'});
     field(form,'页脚来源（可留空）',d.source,v=>d.source=v);
     field(form,'版式',d.layout||'standard',v=>d.layout=v,{standard:'标准',compact:'紧凑 · 普通信息图'});
-    field(form,'讲解字幕',d.mode||'auto',v=>{if(v==='auto')delete d.mode;else d.mode=v},{auto:'自动识别',explain:'显示分步讲解'});
+    field(form,'演示版式',d.mode||'auto',v=>{if(v==='auto')delete d.mode;else d.mode=v},{auto:'自动识别',explain:'原理演示'});
     const options=el(form,'details');options.className='timing';
     el(options,'summary','时间轴设置');
     el(options,'p','各行的开始时间都从 0 秒起算。起点相同就同时播放。留空时使用自动时间。');
