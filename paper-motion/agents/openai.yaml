@@ -1,0 +1,4 @@
+interface:
+  display_name: "纸上动图"
+  short_description: "用统一时间轴制作信息动图、分步讲解和多行同步或错峰动画，支持 GIF 和可编辑 HTML"
+  default_prompt: "用 $paper-motion 按内容为每行安排开始时间和持续时间，生成 GIF、PNG、可编辑 HTML 和 JSON。"

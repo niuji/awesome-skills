@@ -1,0 +1,84 @@
+{
+  "title": "第二次查询，为什么能少跑一趟？",
+  "mode": "explain",
+  "theme": "ink",
+  "badge": "旁路缓存 · 示意",
+  "source": "示例假定商品信息未变更，第二次查询发生在缓存过期前。",
+  "rows": [
+    {
+      "type": "flow",
+      "icon": "target",
+      "label": "首次查询",
+      "subtitle": "缓存里还没有",
+      "items": [
+        "应用",
+        "查缓存",
+        "未命中"
+      ],
+      "captions": [
+        "应用先用商品编号查缓存。第一次查询时，还没有这个商品的记录。"
+      ],
+      "delay": 0,
+      "duration": 3.3
+    },
+    {
+      "type": "links",
+      "order": "series",
+      "icon": "server",
+      "label": "回源并缓存",
+      "subtitle": "把查到的结果存一份",
+      "items": [
+        "数据库",
+        "应用",
+        "缓存"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "captions": [
+        "应用从数据库读出商品信息，再写入缓存。箭头表示数据流向。"
+      ],
+      "delay": 3.3,
+      "duration": 3.5
+    },
+    {
+      "type": "flow",
+      "icon": "bolt",
+      "label": "再次查询",
+      "subtitle": "直接从缓存取值",
+      "items": [
+        "查缓存",
+        "命中",
+        "返回结果"
+      ],
+      "captions": [
+        "同一商品再次被查询时，应用从缓存拿到结果，省去一次数据库读取。"
+      ],
+      "delay": 6.8,
+      "duration": 3.3
+    },
+    {
+      "type": "note",
+      "icon": "clock",
+      "label": "缓存过期后",
+      "subtitle": "重新读取",
+      "text": "未命中 → 查数据库 → 更新缓存",
+      "captions": [
+        "缓存过期且没有刷新时，下一次查询会重新执行前两步。"
+      ],
+      "delay": 10.1,
+      "duration": 3.1
+    }
+  ],
+  "timeline": {
+    "frameMs": 80,
+    "hold": 0.9
+  }
+}

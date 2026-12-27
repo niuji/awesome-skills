@@ -1,0 +1,62 @@
+{
+  "title": "落地前要跨过四道现实门槛",
+  "badge": "AI范儿 · 动图",
+  "source": "来源：LastKV 博客局限说明与开源推理文档",
+  "theme": "paper",
+  "rows": [
+    {
+      "type": "metric",
+      "icon": "code",
+      "label": "需改架构续训",
+      "text": "8B 续训 1.7T Token",
+      "delay": 0.54,
+      "duration": 1.62
+    },
+    {
+      "type": "compare",
+      "icon": "hourglass",
+      "label": "训练每步变慢",
+      "names": [
+        "4K块",
+        "1K块"
+      ],
+      "values": [
+        1.13,
+        2.11
+      ],
+      "unit": "×",
+      "delay": 1.35,
+      "duration": 1.71
+    },
+    {
+      "type": "curve",
+      "icon": "chip",
+      "label": "平方算力未减",
+      "shape": "quadratic",
+      "text": "省存不省算",
+      "delay": 2.16,
+      "duration": 0.6
+    },
+    {
+      "type": "steps",
+      "icon": "server",
+      "label": "集群验证早期",
+      "items": [
+        "单卡验证",
+        "8B 上限",
+        "多卡待补"
+      ],
+      "active": 0,
+      "delay": 3,
+      "duration": 1.26,
+      "emphasis": 1
+    }
+  ],
+  "layout": "compact",
+  "timeline": {
+    "frameMs": 60,
+    "intro": 0.6,
+    "length": 4.98,
+    "hold": 0.9
+  }
+}

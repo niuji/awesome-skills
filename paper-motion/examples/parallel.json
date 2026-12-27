@@ -1,0 +1,29 @@
+{
+  "title": "三项检查的执行进度",
+  "theme": "paper",
+  "badge": "示例",
+  "source": "假设三项检查相互独立，资源充足。耗时为示意值，忽略调度开销。",
+  "rows": [
+    {
+      "type": "task",
+      "icon": "code",
+      "label": "代码规范",
+      "delay": 0,
+      "duration": 2
+    },
+    {
+      "type": "task",
+      "icon": "layers",
+      "label": "依赖检查",
+      "delay": 0,
+      "duration": 3
+    },
+    {
+      "type": "task",
+      "icon": "chip",
+      "label": "单元测试",
+      "delay": 0,
+      "duration": 4
+    }
+  ]
+}
