@@ -1,0 +1,29 @@
+paper-motion/SKILL.md
+  s_9923c68d00ec92::t_ac1bf4ee6faac1 31-36
+paper-motion/examples/transformer-multihead.json
+  s_516cbc7c172826::t_b1b731558dfdc3 1-204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "68a1bb553277d7cb58346ede8ee880b25d6d4c96",
+  "prompts": {},
+  "sessions": {
+    "s_516cbc7c172826": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b55b-fd16-7e12-b876-0ea7f6591e91",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yxjiang <yxjiang@trip.com>"
+    },
+    "s_9923c68d00ec92": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b5db-e8fe-7e10-9473-57f6f80fccb8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yxjiang <yxjiang@trip.com>"
+    }
+  }
+}
