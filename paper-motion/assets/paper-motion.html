@@ -288,9 +288,10 @@ function painter(canvas,d){
   const time=timeline(d),{explain,N}=time;
   const compact=d.layout==='compact'&&!explain;
   const rowY=j=>compact?175+149*j:175+150*j;
-  const progressY=111+150*d.rows.length+(explain||d.source?0:31);
+  const hasSource=Boolean(d.source?.trim());
+  const progressY=111+150*d.rows.length+(explain||hasSource?0:31);
   // Leave 28 px below the 9 px track, plus room for an optional source.
-  const H=explain?progressY+37+(d.source?42:0):209+150*d.rows.length;
+  const H=explain?progressY+37+(hasSource?42:0):209+150*d.rows.length;
   if(canvas.height!==H)canvas.height=H;
   const c=canvas.getContext('2d',{willReadFrequently:true});
   const paletteColors=compact&&(!d.theme||d.theme==='paper')?
@@ -371,8 +372,11 @@ function painter(canvas,d){
       }else text(r.label,compact?167:161,y,compact?244:256,29,ink,700,'left',21);
     });
     rr(52,progressY,976,9,5,compact?border:track);
-    if(d.source&&!explain)line([[52,H-73],[1028,H-73]],border,1.5);
-    if(d.source)text(d.source,52,H-(explain?28:41),976,explain?18:compact?22:21,muted,400,'left',16);
+    if(hasSource){
+      const dividerY=progressY+25;
+      line([[52,dividerY],[1028,dividerY]],border,1.5);
+      text(d.source,52,H-(explain?28:41),976,explain?18:compact?22:21,muted,400,'left',16);
+    }
   });
   function row(r,y,t){
     const x=compact?406:446,w=544,p=ease(t);
