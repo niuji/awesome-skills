@@ -34,6 +34,16 @@ node "ROOT/scripts/render.mjs" "ROOT/examples/timeline.json" -o "output/timeline
 node "ROOT/scripts/render.mjs" "ROOT/examples/transformer-multihead.json" -o "output/transformer-multihead"
 ```
 
+## 选择主题
+
+普通信息图和原理演示都可用根字段 `theme` 选择主题。省略时使用 `paper`（暖白），也可选 `ink`（浅蓝）、`dusk`（深色）或 `cima`（CIMA 淡彩）。离线 HTML 中可在「编辑卡片」的「配色」下拉框选择「CIMA 淡彩」，另存 HTML 或保存 JSON 会保留选择。
+
+[中国免疫细胞图谱](examples/cima.json) 使用 `"theme":"cima"`。浅色卡片配深色文字，蓝、紫、粉、绿、杏、黄用于图标、数据条、步骤和底部进度条。进度条的颜色分段仅作装饰，播放时间由时间轴控制。
+
+```sh
+node "ROOT/scripts/render.mjs" "ROOT/examples/cima.json" -o "output/cima"
+```
+
 ## 普通信息图格式
 
 ```json
@@ -51,11 +61,11 @@ node "ROOT/scripts/render.mjs" "ROOT/examples/transformer-multihead.json" -o "ou
 }
 ```
 
-`title` 和 `rows` 必填，`badge`、`source`、`theme` 可选。主题有 `paper`（默认暖白）、`ink`（浅蓝）、`dusk`（深色）。每行需要 `type` 和 `label`，图标 `icon` 可选。建议标题 18 个汉字以内，行标题 8 个字以内，全部文字为单行。普通信息图统一使用标准版式，无需填写 `layout`。画布宽 1080，高度按行数自动调整，普通信息图 4 行时为 809。普通信息图使用默认时间时每轮 75 帧、5.88 秒。
+`title` 和 `rows` 必填，`badge`、`source`、`theme` 可选。每行需要 `type` 和 `label`，图标 `icon` 可选。建议标题 18 个汉字以内，行标题 8 个字以内，全部文字为单行。普通信息图统一使用标准版式，无需填写 `layout`。画布宽 1080，高度按行数自动调整，普通信息图 4 行时为 809。普通信息图使用默认时间时每轮 75 帧、5.88 秒。
 
 | type | 专用字段和含义 |
 | --- | --- |
-| metric | `"text":"8B 续训 1.7T Token"`。强调一个关键数字，橙条是揭示动画，无数值刻度。 |
+| metric | `"text":"8B 续训 1.7T Token"`。强调一个关键数字，色条是揭示动画，无数值刻度。 |
 | compare | 同单位的两个非负数 `values`、两个名称 `names`、可选单位 `unit`。条长以二者最大值为满宽，顺序由输入决定，颜色不代表优劣。 |
 | progress | `"value":65,"text":"已完成"`。0–100 的百分数，自动加 %。 |
 | trend | 等间隔的 2–40 个数值 `values` 和结论 `text`。折线按最小值和最大值缩放，适合呈现走势。 |
@@ -64,4 +74,4 @@ node "ROOT/scripts/render.mjs" "ROOT/examples/transformer-multihead.json" -o "ou
 | task | 自动显示等待、进度和完成状态。可用 `delay` 和 `duration` 标记实测或示例时间。 |
 | note | `"text":"仅支持单卡验证"`。适合一句短结论。 |
 
-支持 `code`、`hourglass`、`chip`、`server`、`chart`、`clock`、`target`、`check`、`doc`、`bolt`、`layers`、`flow` 图标。原理演示版式可混用以上卡片与五种原理演示组件。HTML 可修改每行时间，点击预览下方的时间条可跳到该行起点。
+支持 `code`、`hourglass`、`chip`、`server`、`chart`、`clock`、`target`、`check`、`doc`、`bolt`、`layers`、`flow`、`cohort`（人群）和 `dna`（遗传）图标。原理演示版式可混用以上卡片与五种原理演示组件。HTML 可修改每行时间，点击预览下方的时间条可跳到该行起点。

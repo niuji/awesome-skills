@@ -1,0 +1,46 @@
+{
+  "title": "中国免疫细胞图谱",
+  "badge": "CIMA  ·  单细胞多组学",
+  "source": "来源  Yin et al.  ·  Science 2026  ·  DOI 10.1126/science.adt3130",
+  "theme": "cima",
+  "rows": [
+    {
+      "type": "metric",
+      "icon": "cohort",
+      "label": "研究人群",
+      "text": "428 名中国成年人，年龄 20–77 岁"
+    },
+    {
+      "type": "compare",
+      "icon": "chart",
+      "label": "测序细胞数（约）",
+      "names": [
+        "scRNA-seq",
+        "scATAC-seq"
+      ],
+      "values": [
+        648.5,
+        376.2
+      ],
+      "unit": " 万"
+    },
+    {
+      "type": "steps",
+      "icon": "layers",
+      "label": "细胞分类（从粗到细）",
+      "items": [
+        "6 组",
+        "27 型",
+        "38 型",
+        "73 型"
+      ],
+      "active": 3
+    },
+    {
+      "type": "metric",
+      "icon": "dna",
+      "label": "遗传关联",
+      "text": "9,600 个基因的表达与遗传变异相关"
+    }
+  ]
+}

@@ -73,12 +73,19 @@ aside details.timing{margin:15px 0 0}#clock{font-size:12px}
 'use strict';
 const $=id=>document.getElementById(id);
 const W=1080;
+const cima={
+  accents:['#94D7EA','#B39DCB','#FADAE7','#93C594','#EAB883','#F3F0B9'],
+  cards:['#EFF9FC','#F5F1FA','#F1F8F0','#FFF3ED'],
+  text:['#205E78','#67427F','#37664B','#8B492E']
+};
 const colors={
   paper:['#f9f7f3','#fffefd','#201e1a','#665f56','#e2d8c9','#e9e1d5','#226b5e','#ce542b','#e5f0eb','#f4ede3'],
   ink:['#f2f6fa','#ffffff','#15283c','#536678','#cedce8','#deebf4','#136890','#b34b39','#e0f1fa','#e9f0f6'],
-  dusk:['#18212d','#222f40','#fbf5eb','#becbd7','#405166','#35465b','#79dfc6','#ff9b69','#193c40','#2b394a']
+  dusk:['#18212d','#222f40','#fbf5eb','#becbd7','#405166','#35465b','#79dfc6','#ff9b69','#193c40','#2b394a'],
+  cima:['#FCFAF6','#FFFFFF','#1F3143','#3D5165','#D3DDE0','#E5E9ED','#256B75','#7C558B','#E1F4F7',
+    cima.accents[5],...cima.accents.slice(0,5),...cima.cards,...cima.text]
 };
-const iconNames={code:'代码',hourglass:'沙漏',chip:'芯片',server:'服务器',chart:'图表',clock:'时间',target:'目标',check:'完成',doc:'文档',bolt:'闪电',layers:'层级',flow:'流程'};
+const iconNames={code:'代码',hourglass:'沙漏',chip:'芯片',server:'服务器',chart:'图表',clock:'时间',target:'目标',check:'完成',doc:'文档',bolt:'闪电',layers:'层级',flow:'流程',cohort:'人群',dna:'遗传'};
 const types={metric:'关键数字',compare:'双条对比',curve:'趋势示意',steps:'阶段标签',note:'说明文字',trend:'数据折线',progress:'百分比'};
 types.task='任务进度';
 const animated={split:'拆分输入',vectors:'向量示意',links:'关联与汇聚',flow:'流程传递',generate:'逐轮选择'};
@@ -295,6 +302,9 @@ function painter(canvas,d){
   const c=canvas.getContext('2d',{willReadFrequently:true});
   const paletteColors=colors[d.theme||'paper'];
   const [paper,card,ink,muted,border,track,green,orange,tint,tag]=paletteColors;
+  const pastel=paletteColors===colors.cima;
+  const [blue,purple,pink,leaf,apricot,yellow]=cima.accents;
+  const fills=[blue,purple,leaf,apricot],steps=[yellow,pink,blue,leaf];
   c.lineJoin=c.lineCap='round';
   function rr(x,y,w,h,r,fill,stroke,lw=2,dash=[]){
     if(w<=0||h<=0)return;
@@ -322,6 +332,17 @@ function painter(canvas,d){
   function icon(name,x,y){
     c.save();c.translate(x-25,y-25);const path=(s,color=ink,w=3.2)=>{c.strokeStyle=color;c.lineWidth=w;c.stroke(new Path2D(s))};
     switch(name){
+      case 'cohort':
+        for(const [x,y,r,fill] of [[10,17,7,pastel?purple:orange],[40,17,7,pastel?leaf:green],[25,12,9,pastel?blue:tint]]){
+          rr(x-r-3,y+r+3,2*r+6,16,7,fill,ink,2.5);
+          dot(x,y,r+2,ink);dot(x,y,r,fill);
+        }break;
+      case 'dna':
+        for(const y of [7,13,19,31,37,43]){
+          const d=16*Math.cos((y-4)*Math.PI/42);
+          line([[25-d,y],[25+d,y]],y%4===1?(pastel?apricot:orange):(pastel?purple:green),4);
+        }
+        path('M8 3C8 24 42 26 42 47M42 3C42 24 8 26 8 47');break;
       case 'code':
         rr(6,4,37,42,6,card,ink,3);rr(10,8,29,9,2,orange);
         path('M17 24l-5 5 5 5M29 24l5 5-5 5M25 22l-4 14');dot(41,40,9,ink);dot(41,40,6.2,card);path('M38 40l2 2 4-5',green,2.5);break;
@@ -333,12 +354,14 @@ function painter(canvas,d){
         rr(7,7,36,36,6,card,ink,3);rr(14,14,22,22,4,green,ink,3);dot(25,25,3,card);break;
       case 'server':
         for(let i=0;i<3;i++){const y=5+i*15;rr(6,y,38,11,3,i?card:green,ink,3);dot(13,y+5.5,2,i?green:card);line([[23,y+5.5],[37,y+5.5]],i?ink:card,2.5)}break;
-      case 'chart':path('M4 5v40h42');[16,32,23].forEach((h,i)=>rr(11+i*12,39-h,8,h,2,i===1?orange:green));break;
+      case 'chart':path('M4 5v40h42');[16,32,23].forEach((h,i)=>rr(11+i*12,39-h,8,h,2,pastel?fills[i%2]:i===1?orange:green));break;
       case 'clock':dot(25,25,22,ink);dot(25,25,18.5,card);path('M25 12v14l10 6',green,4);break;
       case 'target':for(const [r,color] of [[21,ink],[18,card],[13,green],[10,card],[5,orange]])dot(24,26,r,color);path('M24 26L46 4M36 5v9h9');break;
       case 'check':rr(5,5,40,40,12,tint,ink,3);path('M14 25l8 8 15-18',green,4);break;
       case 'bolt':c.fillStyle=orange;c.fill(new Path2D('M29 3L8 29H23L20 47L42 20H27Z'));path('M29 3L8 29H23L20 47L42 20H27Z');break;
-      case 'layers':path('M3 15L25 4L47 15L25 26Z M3 34L25 45L47 34');path('M3 25L25 36L47 25',green);break;
+      case 'layers':
+        if(pastel){c.fillStyle=leaf;c.fill(new Path2D('M3 15L25 4L47 15L25 26Z'))}
+        path('M3 15L25 4L47 15L25 26Z M3 34L25 45L47 34');path('M3 25L25 36L47 25',green);break;
       case 'flow':path('M24 10H40V40H23');rr(3,3,23,14,4,tint,ink,3);rr(3,33,23,14,4,orange,ink,3);dot(40,25,5,green);break;
       default:rr(8,3,34,44,5,card,ink,3);path('M16 15H34',orange);path('M16 25H34M16 34H28');
     }
@@ -359,7 +382,7 @@ function painter(canvas,d){
     text(d.title,52,63,edge-52,40,ink,700,'left',27);
     d.rows.forEach((r,i)=>{
       const y=rowY(i);
-      rr(52,y-65,976,130,23,card,border,1.8);
+      rr(52,y-65,976,130,23,pastel?cima.cards[i%4]:card,border,1.8);
       icon(r.icon||'doc',110,y);
       if(r.type==='task'){
         text(r.label,152,y-17,207,28,ink,700,'left',20);
@@ -376,7 +399,7 @@ function painter(canvas,d){
       text(d.source,52,H-(explain?28:41),976,explain?18:21,muted,400,'left',16);
     }
   });
-  function row(r,y,t){
+  function row(r,y,t,index){
     const x=446,w=544,p=ease(t);
     if(r.type==='compare'){
       const max=Math.max(...r.values)||1;
@@ -389,16 +412,16 @@ function painter(canvas,d){
         text(r.names[j],left-18,yy,nw,25,muted,500,'right');
         rr(left,yy-h/2,bw,h,14,track);
         const fill=bw*v/max*ease((t-j*.12)/.88);
-        rr(left,yy-h/2,fill,h,14,color);
-        text(vs[j],left+bw+18,yy,vw,26,color,700);
+        rr(left,yy-h/2,fill,h,14,pastel?fills[j]:color);
+        text(vs[j],left+bw+18,yy,vw,26,pastel?cima.text[j]:color,700);
       });
     }else if(r.type==='progress'||r.type==='metric'){
       const isPct=r.type==='progress';
       const l=x+36,bw=w-72,h=26;
       rr(l,y-31,bw,h,15,track);
       const reveal=bw*(.04+.96*p);
-      rr(l,y-31,isPct?bw*r.value/100*p:reveal,h,15,orange);
-      text(r.text+(isPct?'  '+r.value+'%':''),l,y+25,bw,29,orange,700);
+      rr(l,y-31,isPct?bw*r.value/100*p:reveal,h,15,pastel?fills[index%4]:orange);
+      text(r.text+(isPct?'  '+r.value+'%':''),l,y+25,bw,29,pastel?cima.text[index%4]:orange,700);
     }else if(r.type==='trend'||r.type==='curve'){
       const pts=r.values||[0,1],min=Math.min(...pts),max=Math.max(...pts);
       function at(a){
@@ -423,13 +446,14 @@ function painter(canvas,d){
         const a=Math.max(0,1-Math.abs(t*(n+1)-j-1));
         const marked=j===r.emphasis,shade=marked?Math.sqrt(t):0;
         const outline=selected?green:border;
-        rr(left,y-32.5,width,65,16,selected?tint:card,outline,selected?2.3:1.8,selected?[]:[7,6]);
+        const fill=pastel&&t*(n+1)>=j+.4?steps[j]:selected?tint:card;
+        rr(left,y-32.5,width,65,16,fill,outline,selected?2.3:1.8,selected?[]:[7,6]);
         if(marked&&t>0){
           c.save();c.globalAlpha=.95*shade;
           rr(left,y-32.5,width,65,16,null,outline,1.8+1.2*shade,selected?[]:[7,6]);
           c.restore();
         }
-        text(s,left+width/2,y,width-18,26,selected?green:muted,selected?700:500,'center',17);
+        text(s,left+width/2,y,width-18,26,pastel?ink:selected?green:muted,selected?700:500,'center',17);
         if(!has(r,'emphasis')&&a>0)rr(left+width/2-(width-36)*a/2,y+22,(width-36)*a,3,1.5,selected?green:orange);
         left+=width+gap;
       });
@@ -444,8 +468,8 @@ function painter(canvas,d){
   function alpha(v,draw){c.save();try{c.globalAlpha=clamp(v);draw()}finally{c.restore()}}
   function chip(s,x,y,w,h,level=0){
     const selected=level>0;
-    rr(x-w/2,y-h/2,w,h,13,level===2?green:selected?tint:card,selected?green:border,selected?2.3:1.7);
-    center(s,x,y,w-16,h>47?26:22,level===2?card:selected?green:muted,selected?700:500);
+    rr(x-w/2,y-h/2,w,h,13,level===2?(pastel?leaf:green):selected?tint:card,selected?green:border,selected?2.3:1.7);
+    center(s,x,y,w-16,h>47?26:22,level===2?(pastel?ink:card):selected?green:muted,selected?700:500);
   }
   function motionRow(r,y,t,focused,segment){
     const x=406,width=584,mid=x+width/2;
@@ -479,7 +503,7 @@ function painter(canvas,d){
       items.forEach((s,j)=>{
         const w=measure(s,size,600),pos=cursor+w/2,focus=r.active===j;
         cursor+=w+gap;
-        alpha(p,()=>rr(X(j)-(slot-12)/2,y-30,slot-12,60,14,focus?tint:card,focus?green:border,2));
+        alpha(p,()=>rr(X(j)-(slot-12)/2,y-30,slot-12,60,14,focus?(pastel?pink:tint):card,focus?green:border,2));
         center(s,pos+(X(j)-pos)*p,y,slot-26,size,focus&&p>.45?green:ink);
       });
     }else if(r.type==='vectors'){
@@ -487,7 +511,7 @@ function painter(canvas,d){
       const vw=Math.min(148,slot-18),step=(vw-18)/8;
       items.forEach((s,j)=>{
         const p=ease((t-.45*j/(n-1))/.55),l=X(j)-vw/2;
-        rr(l,y-42,vw,54,10,tag);
+        rr(l,y-42,vw,54,10,pastel?steps[j%4]:tag);
         line([[l+7,y-15],[l+vw-7,y-15]],border,1.3);
         for(let k=0;k<8;k++){
           const v=Math.cos((k+1)*2.4+j*1.31)*.76+Math.sin((k+1)*(j+1))*.24;
@@ -550,7 +574,7 @@ function painter(canvas,d){
   function taskRow(y,t,live,done){
     const left=376,w=377;
     rr(left,y-12,w,24,12,track);
-    rr(left,y-12,w*t,24,12,done?green:orange);
+    rr(left,y-12,w*t,24,12,pastel?(done?leaf:blue):done?green:orange);
     if(live&&w*t>10&&t<.99)dot(left+w*t-5,y,3.5,card);
     text(Math.floor(t*100+1e-8)+'%',848,y,86,27,done?green:live?ink:muted,700,'right');
     rr(868,y-23,123,46,23,done?green:live?tint:tag);
@@ -569,10 +593,17 @@ function painter(canvas,d){
       }
       if(r.type==='task')taskRow(y,t,live,done);
       else if(has(animated,r.type))motionRow(r,y,t,live,part);
-      else row(r,y,t);
+      else row(r,y,t,j);
     });
     const progress=time.classic?i/(N-1):at/time.total;
-    rr(52,progressY,976*progress,9,5,green);
+    if(pastel&&progress>0){
+      c.save();c.beginPath();c.roundRect(52,progressY,976*progress,9,5);c.clip();
+      const width=976/cima.accents.length;
+      cima.accents.forEach((color,k)=>{
+        c.fillStyle=color;c.fillRect(52+Math.floor(k*width),progressY,Math.ceil(width),9);
+      });
+      c.restore();
+    }else rr(52,progressY,976*progress,9,5,green);
   }
   for(const [j,r] of d.rows.entries()){
     if(r.type==='generate')r.rounds.forEach((round,k)=>motionRow(r,rowY(j),(k+.85)/r.rounds.length,true,k));
@@ -588,7 +619,13 @@ function painter(canvas,d){
 function indexed(theme){
   const rgb=theme.map(s=>s.slice(1).match(/../g).map(v=>parseInt(v,16)));
   const palette=rgb.slice(),cache=new Map();
-  for(const [a,b,n] of [[1,2,44],[0,2,32],[1,3,24],[0,3,16],[1,6,24],[1,7,24],[5,6,20],[5,7,20],[8,6,16],[1,4,8],[0,4,8],[9,3,8]]){
+  // CIMA needs antialiasing ramps for four card backgrounds and their dark text.
+  const ramps=theme===colors.cima?[
+    [0,2,22],[0,3,16],[15,2,14],[16,2,14],[17,2,14],[18,2,14],
+    [15,19,15],[16,19,12],[16,20,12],[18,22,15],[9,2,8],[10,2,8],
+    [12,2,8],[13,2,8],[16,3,10],[9,3,8],[0,4,6],[13,6,6],[1,6,10],[1,7,10]
+  ]:[[1,2,44],[0,2,32],[1,3,24],[0,3,16],[1,6,24],[1,7,24],[5,6,20],[5,7,20],[8,6,16],[1,4,8],[0,4,8],[9,3,8]];
+  for(const [a,b,n] of ramps){
     for(let i=1;i<=n;i++)palette.push(rgb[a].map((v,j)=>Math.round(v+(rgb[b][j]-v)*i/(n+1))));
   }
   while(palette.length<256)palette.push([0,0,0]);
@@ -830,7 +867,7 @@ function editor(){
     field(form,'标题',d.title,v=>d.title=v);
     const meta=el(form,'div');meta.className='line';
     field(meta,'右上角标签',d.badge,v=>d.badge=v);
-    field(meta,'配色',d.theme||'paper',v=>d.theme=v,{paper:'暖白纸张',ink:'清透蓝',dusk:'深夜蓝'});
+    field(meta,'配色',d.theme||'paper',v=>d.theme=v,{paper:'暖白纸张',ink:'清透蓝',dusk:'深夜蓝',cima:'CIMA 淡彩'});
     field(form,'页脚来源（可留空）',d.source,v=>d.source=v);
     field(form,'演示版式',d.mode||'auto',v=>{if(v==='auto')delete d.mode;else d.mode=v},{auto:'自动识别',explain:'原理演示'});
     const options=el(form,'details');options.className='timing';
