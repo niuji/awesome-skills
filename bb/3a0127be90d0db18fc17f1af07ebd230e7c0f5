@@ -1,0 +1,24 @@
+paper-motion/SKILL.md
+  s_bfda6b41075e0f::t_160505493bcd5c 77
+  s_bfda6b41075e0f::t_3d1381ef6b16c3 37-46,64,68
+paper-motion/examples/cima.json
+  s_bfda6b41075e0f::t_3237083fd67d27 1-46
+paper-motion/assets/paper-motion.html
+  s_bfda6b41075e0f::t_3237083fd67d27 76-80,84-86,88,305-307,335-345,357,362-364,385,402,415-416,423-424,449-450,456,471-472,506,514,577,596,599-606,622-628,870
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "bb3a0127be90d0db18fc17f1af07ebd230e7c0f5",
+  "prompts": {},
+  "sessions": {
+    "s_bfda6b41075e0f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c678-c40c-7cd2-b997-c347b7e8714f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yxjiang <yxjiang@trip.com>"
+    }
+  }
+}
