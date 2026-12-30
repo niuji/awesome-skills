@@ -1,0 +1,29 @@
+color-harmony/SKILL.md
+  s_89265025e42e74::t_40f876383538f9 1-46
+color-harmony/assets/cima.json
+  s_89265025e42e74::t_f437e2fb9700af 1-46
+color-harmony/assets/preview.html
+  s_89265025e42e74::t_b292dee0e97c99 1-83
+color-harmony/agents/openai.yaml
+  s_89265025e42e74::t_e27b2f5a13ed4d 1-4
+color-harmony/assets/cima.css
+  s_89265025e42e74::t_f437e2fb9700af 1-28
+color-harmony/scripts/contrast.mjs
+  s_89265025e42e74::t_f437e2fb9700af 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "5baa009c187f5ae09e4dfbaa9c1df32b56934f6f",
+  "prompts": {},
+  "sessions": {
+    "s_89265025e42e74": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c6cc-26e8-7182-b537-6a60bf74fab1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yxjiang <yxjiang@trip.com>"
+    }
+  }
+}
