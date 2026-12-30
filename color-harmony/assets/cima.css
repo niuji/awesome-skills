@@ -1,0 +1,28 @@
+:root {
+  --cima-accents-blue: #94D7EA;
+  --cima-accents-purple: #B39DCB;
+  --cima-accents-pink: #FADAE7;
+  --cima-accents-leaf: #93C594;
+  --cima-accents-apricot: #EAB883;
+  --cima-accents-yellow: #F3F0B9;
+
+  --cima-base-paper: #FCFAF6;
+  --cima-base-card: #FFFFFF;
+  --cima-base-ink: #1F3143;
+  --cima-base-muted: #3D5165;
+  --cima-base-border: #D3DDE0;
+  --cima-base-track: #E5E9ED;
+  --cima-base-primary: #256B75;
+  --cima-base-secondary: #7C558B;
+  --cima-base-tint: #E1F4F7;
+
+  --cima-cards-blue: #EFF9FC;
+  --cima-cards-purple: #F5F1FA;
+  --cima-cards-leaf: #F1F8F0;
+  --cima-cards-apricot: #FFF3ED;
+
+  --cima-text-blue: #205E78;
+  --cima-text-purple: #67427F;
+  --cima-text-leaf: #37664B;
+  --cima-text-apricot: #8B492E;
+}

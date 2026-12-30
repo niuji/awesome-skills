@@ -1,0 +1,46 @@
+{
+  "accents": {
+    "blue": "#94D7EA",
+    "purple": "#B39DCB",
+    "pink": "#FADAE7",
+    "leaf": "#93C594",
+    "apricot": "#EAB883",
+    "yellow": "#F3F0B9"
+  },
+  "base": {
+    "paper": "#FCFAF6",
+    "card": "#FFFFFF",
+    "ink": "#1F3143",
+    "muted": "#3D5165",
+    "border": "#D3DDE0",
+    "track": "#E5E9ED",
+    "primary": "#256B75",
+    "secondary": "#7C558B",
+    "tint": "#E1F4F7"
+  },
+  "cards": {
+    "blue": "#EFF9FC",
+    "purple": "#F5F1FA",
+    "leaf": "#F1F8F0",
+    "apricot": "#FFF3ED"
+  },
+  "text": {
+    "blue": "#205E78",
+    "purple": "#67427F",
+    "leaf": "#37664B",
+    "apricot": "#8B492E"
+  },
+  "fills": [
+    "blue",
+    "purple",
+    "leaf",
+    "apricot"
+  ],
+  "steps": [
+    "yellow",
+    "pink",
+    "blue",
+    "leaf"
+  ],
+  "tag": "yellow"
+}

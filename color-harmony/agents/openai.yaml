@@ -1,0 +1,4 @@
+interface:
+  display_name: "CIMA 淡彩配色"
+  short_description: "为网页、图表和演示文稿分配 CIMA 淡彩并检查对比度"
+  default_prompt: "用 $color-harmony 给我的数据看板搭配 CIMA 淡彩，列出各角色色值并检查对比度。"

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIMA 淡彩 · 城市阅读节</title>
+<link rel="stylesheet" href="cima.css">
+<style>
+*{box-sizing:border-box}
+body{background:var(--cima-base-paper);color:var(--cima-base-ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{width:min(1080px,92%);margin:5vh auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.03em}
+small{font-weight:700;letter-spacing:.14em;color:var(--cima-base-primary)}
+p,footer{color:var(--cima-base-muted)}
+#palette,.grid,#cards,ol{display:grid;gap:12px}
+#palette{grid-template-columns:repeat(6,1fr);margin:24px 0 36px}
+#palette div{padding:26px 14px 12px;border-radius:14px}
+code{display:block;font-size:15px}
+.grid{grid-template-columns:1fr 1fr;gap:20px}
+article{padding:clamp(16px,3vw,32px);border-radius:24px;border:1px solid var(--cima-base-border);background:var(--cima-base-card)}
+h2{margin:14px 0 4px;font-size:26px}
+#cards,ol{grid-template-columns:repeat(4,1fr)}
+#cards{margin:24px 0 30px}
+#cards div{padding:14px;text-align:center;border-radius:12px}
+strong{display:block;color:var(--dark);font-size:26px}
+.cta,li{display:inline-block;padding:9px 18px;border-radius:30px}
+.cta{background:var(--cima-base-primary);color:var(--cima-base-card)}
+.row{display:grid;grid-template-columns:3em 1fr 2em;align-items:center;gap:12px;margin-top:20px}
+.row div{background:var(--cima-base-track);border-radius:6px}
+i{display:block;height:20px;border:2px solid var(--dark);border-radius:6px}
+.row b{color:var(--dark);text-align:right}
+ol{padding:0;margin:20px 0}
+li{text-align:center;padding:8px 0}
+li[aria-current]{box-shadow:inset 0 0 0 3px var(--cima-base-ink);font-weight:bold}
+footer{font-size:14px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#palette{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){#cards,ol,#palette{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main>
+<small>COLOR HARMONY　/　01</small>
+<h1>CIMA 淡彩</h1>
+<p>城市阅读节 · 同一场活动的网页、统计图与报名流程</p>
+<div id="palette"></div>
+<section class="grid">
+<article>
+<small>01　/　活动网页</small>
+<h2>周末，一起读本书</h2>
+<p>四个主题书房，已预约 240 人</p>
+<div id="cards"></div>
+<span class="cta">预约阅读席位　→</span>
+</article>
+<article>
+<small>02　/　横向条形图</small>
+<h2>绘本书房最受欢迎</h2>
+<p>各书房预约人数 · 每间限 100 人</p>
+<div id="chart"></div>
+</article>
+</section>
+<ol aria-label="03 报名流程">
+<li style="background:var(--cima-accents-yellow)">01　选书房</li>
+<li style="background:var(--cima-accents-pink)" aria-current="step">02　选时段</li>
+<li style="background:var(--cima-accents-blue)">03　填信息</li>
+<li style="background:var(--cima-accents-leaf)">04　确认</li>
+</ol>
+<footer>示例数据 · 深色轮廓标明当前步骤，图表与网页沿用相同的书房配色。</footer>
+</main>
+<script>
+const colors = getComputedStyle(document.documentElement);
+const hex = key => colors.getPropertyValue('--cima-' + key).trim();
+const accents = ['blue','purple','pink','leaf','apricot','yellow'];
+document.querySelector('#palette').innerHTML = accents.map((key,index) => {
+  const color = hex('accents-' + key);
+  return `<div style="background:${color}"><b>${'蓝紫粉绿杏黄'[index]}</b><code>${color}</code></div>`;
+}).join('');
+for (const [key,label,n] of [['blue','绘本',84],['purple','诗歌',68],['leaf','自然',52],['apricot','旅行',36]]) {
+  const dark = hex('text-' + key);
+  document.querySelector('#cards').insertAdjacentHTML('beforeend',
+    `<div style="--dark:${dark};background:${hex('cards-' + key)}">${label}<strong>${n}</strong></div>`);
+  document.querySelector('#chart').insertAdjacentHTML('beforeend',
+    `<div class="row" style="--dark:${dark}">${label}<div><i style="width:${n}%;background:${hex('accents-' + key)}"></i></div><b>${n}</b></div>`);
+}
+</script>
+</html>
