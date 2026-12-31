@@ -1,0 +1,36 @@
+color-harmony/assets/themes.css
+  s_3383828c51ea8a::t_9b9634e8b0e70c 164-331
+color-harmony/SKILL.md
+  s_3383828c51ea8a::t_3dc8789c3aa0c3 3,10,12-19,30,34,40,42-50,52,58-60
+color-harmony/references/verification.md
+  s_3383828c51ea8a::t_c757f765e1cd36 13-18,20-21,23-24
+color-harmony/scripts/verify.mjs
+  s_3383828c51ea8a::t_7d05066f32e503 67-68,100-104
+  s_3383828c51ea8a::t_b79022a462fd1b 2,20-41,45-53,55-59,110-111
+color-harmony/agents/openai.yaml
+  s_3383828c51ea8a::t_3dc8789c3aa0c3 3
+color-harmony/assets/themes.json
+  s_3383828c51ea8a::t_23a19f8ab856b1 127-252
+color-harmony/assets/preview.html
+  s_3383828c51ea8a::t_5e8f6cdbb06de4 5,10-36,38-39,41-46,48-59,61-62,64,66-83,85-90,92-99,101-102,105-131,133,135,138-139,150,154,163,165-172,174
+  s_3383828c51ea8a::t_7d05066f32e503 40,91
+  s_3383828c51ea8a::t_150ae45cb4a716 60
+color-harmony/references/research.md
+  s_3383828c51ea8a::t_c757f765e1cd36 7,22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "584bb59e0821b90f5dcf386d71d885fbfb162166",
+  "prompts": {},
+  "sessions": {
+    "s_3383828c51ea8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ca28-9cf6-7311-a5a1-e20593dbe6eb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yxjiang <yxjiang@trip.com>"
+    }
+  }
+}
