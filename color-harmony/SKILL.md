@@ -1,22 +1,22 @@
 ---
 name: color-harmony
-description: 为网页、图表、PPT 和信息图搭配颜色，默认保留 CIMA 淡彩。用户需要主题切换、深色模式、分类配色、顺序或发散色阶、CSS 变量、HEX 或对比度检查时使用。
+description: 为网页、图表、PPT 和信息图搭配颜色，六个系列均有亮暗两版，默认 CIMA 淡彩亮色。用户需要主题切换、明暗对照、分类配色、顺序或发散色阶、CSS 变量、HEX 或对比度检查时使用。
 ---
 
 # 配色主题与数据色阶
 
 先保留用户指定的主题、品牌色、内容和布局。未指定时默认 CIMA，需要推荐时按任务选一套并说明理由。一页先用纸面、正文和一个主强调，第二强调只留给明确的对照。只问配色时给主题 ID、角色、HEX、图例和关键对比度。要求落地时应用到目标文件。
 
-[离线预览](assets/preview.html) 与同目录两份 CSS 一起打开。用同一场城市阅读节比较主题，点色块复制。[研究与边界](references/research.md) · [验证记录](references/verification.md)
+[离线预览](assets/preview.html) 与同目录两份 CSS 一起打开。默认并排展示 CIMA 两版，窄屏先亮后暗。用下拉框换系列，用方向键切换亮色、暗色或对照，点色块复制对应栏的 HEX。[研究与边界](references/research.md) · [验证记录](references/verification.md)
 
-| ID 与名称 | 推荐 | 避免 |
-|---|---|---|
-| `cima` CIMA 淡彩 | 活动页、亲子信息图 | 密集细线图 |
-| `ink` 墨蓝学术 | 研究报告、长文与论文答辩 | 需要多块鲜艳底色的海报 |
-| `pine` 松林自然 | 生态监测、户外指南 | 绿色已专指通过状态的审批页 |
-| `clay` 陶土暖纸 | 人文展签、编辑型 PPT | 需中性白底比色的商品图录 |
-| `duo` 蓝橙对照 | 两组实验、相对目标差值 | 无基准的多级排序用双色分叉 |
-| `polar` 极夜深色 | 暗室看板、夜间大屏 | 白纸打印、强光投影 |
+| 系列 | 亮色 ID | 暗色 ID | 推荐 | 避免 |
+|---|---|---|---|---|
+| CIMA 淡彩 | `cima` | `cima-dark` | 活动页、亲子信息图 | 密集细线图 |
+| 墨蓝学术 | `ink` | `ink-dark` | 研究报告、长文与论文答辩 | 需要多块鲜艳底色的海报 |
+| 松林自然 | `pine` | `pine-dark` | 生态监测、户外指南 | 绿色已专指通过状态的审批页 |
+| 陶土暖纸 | `clay` | `clay-dark` | 人文展签、编辑型 PPT | 需中性白底比色的商品图录 |
+| 蓝橙对照 | `duo` | `duo-dark` | 两组实验、相对目标差值 | 无基准的多级排序用双色分叉 |
+| 极昼与极夜 | `polar-light` | `polar` | 极昼用于日间看板，极夜用于暗室大屏 | 暗室强亮底、强光下深底 |
 
 ## 从请求到角色
 
@@ -27,27 +27,37 @@ description: 为网页、图表、PPT 和信息图搭配颜色，默认保留 CI
 
 ## 调用
 
-相对路径从本技能目录起算。网页加载 [themes.css](assets/themes.css)，在容器设置 `data-harmony`，切换只改该属性。相邻或嵌套容器可独立取值。新接口须显式写 ID，默认写 `cima`。旧接口仍直接加载 [cima.css](assets/cima.css)，[cima.json](assets/cima.json) 的 `base.paper` 对应 `--cima-base-paper`。
+相对路径从本技能目录起算。网页加载 [themes.css](assets/themes.css)。固定版本时将表中 ID 写入 `data-harmony`。动态切换时用无后缀的系列名，另在同一容器上设 `data-mode="light"` 或 `data-mode="dark"`，只改模式即可。省略模式时 `polar` 默认为暗色，其余五系列默认为亮色。相邻或嵌套容器独立取值。
 
 ```html
 <link rel="stylesheet" href="assets/themes.css">
-<section data-harmony="polar" style="background:var(--ch-ui-paper);color:var(--ch-ui-ink)">
+<section data-harmony="pine" data-mode="dark" style="background:var(--ch-ui-paper);color:var(--ch-ui-ink)">
   夜场预约
   <button style="background:var(--ch-ui-primary);color:var(--ch-ui-on-primary)">选择时段</button>
 </section>
 ```
 
-图表、PPT、信息图从 [themes.json](assets/themes.json) 按 ID 取 HEX。例如 `node -p "require('./assets/themes.json').duo.diverging"`。用墨蓝做答辩时，母版背景取 `ink.ui.paper`，标题取 `ink.ui.ink`，结论取 `ink.ui.primary`。数组从 0 起，CSS 从 1 起。
+图表、PPT、信息图从 [themes.json](assets/themes.json) 按 ID 取 HEX。例如 `node -p "require('./assets/themes.json')['duo-dark'].diverging"`。用墨蓝做答辩时，母版背景取 `ink.ui.paper`，标题取 `ink.ui.ink`，结论取 `ink.ui.primary`。数组从 0 起，CSS 从 1 起。
 
-- `ui` 中 paper、card、tint 是页面、卡片、选区底色，ink、muted 用于正文和注释。primary 实底配 on-primary，secondary 用于次强调文字。border 只作装饰，track 用作底轨。极夜单独配浅按钮和深字。
+```js
+const themes = require('./assets/themes.json');
+function palette(family, mode = themes[family].mode) {
+  return themes[themes[family].mode === mode ? family : family + '-' + mode];
+}
+const river = palette('pine', 'dark').category[0]; // #92C3EB
+```
+
+- `ui` 中 paper、card、tint 是页面、卡片、选区底色，ink、muted 用于正文和注释。primary 实底配 on-primary，secondary 用于次强调文字。border 只作装饰，track 用作底轨。暗色版采用浅按钮和深字。
 - `category` 按类别绑定四种条色，如 `duo.category[0]` 对应 `--ch-category-1`。蓝橙实验组对照只用前两色，直接标组名并区分点形、线型。跨图锁定映射，勿按排序重新着色。
-- `sequential` 从低到高五级，图例标 0%、25%、50%、75%、100%。浅主题逐级变暗，极夜逐级变亮。例 `--ch-sequential-3` 为中档。
+- `sequential` 从低到高五级，图例标 0%、25%、50%、75%、100%。亮色版逐级变暗，暗色版逐级变亮。例 `--ch-sequential-3` 为中档。切换模式保留数值索引，并同步更新图例。
 - `diverging` 从负到正，例为实际减目标，−40、−20、0、+20、+40 人，`--ch-diverging-3` 表示达标。按实际量程标单位和分界。无有意义的中点时用顺序色阶。
 - 色阶用于填色。数字放在卡片底上，补充符号、长度或纹理，尤其不能只靠红绿。检查实际尺寸和灰度效果，必要边界逐对验算。勿把界面强调色自动当成数据等级。
 
 运行 `node scripts/verify.mjs` 校验所有主题。编辑 JSON 后用 `node scripts/verify.mjs --write` 重新生成 themes.css，再复核预览与实际成品。
 
-## CIMA 兼容用法
+## CIMA 亮色兼容用法
+
+旧接口仍直接加载 [cima.css](assets/cima.css)，[cima.json](assets/cima.json) 的 `base.paper` 对应 `--cima-base-paper`。下列规则限原亮色。暗色版直接取 `cima-dark.category` 柔和彩条，放在暗色底轨上，无需另加深色轮廓。
 
 - 背景用暖白 `base.paper`，中性卡片用白色 `base.card`，选区用浅青 `base.tint`。
 - 标题和正文用 `base.ink`，注释用 `base.muted`。彩色卡片用 `cards` 浅底配同名 `text` 深色数字。六色实底统一用 `base.ink`。

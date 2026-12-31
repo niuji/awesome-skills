@@ -124,5 +124,131 @@
     "category": ["#74C9FF","#D6A7FF","#74E1AB","#FFBA70"],
     "sequential": ["#233C56","#295F80","#388EAA","#60C5D2","#A3F8E9"],
     "diverging": ["#FFC77E","#BA7545","#253245","#407BA3","#81DEFF"]
+  },
+  "cima-dark": {
+    "name": "CIMA 淡彩 · 暗色",
+    "use": "夜场活动、亲子阅读屏",
+    "avoid": "强光户外海报",
+    "mode": "dark",
+    "ui": {
+      "paper": "#1B2030",
+      "card": "#282F43",
+      "ink": "#FAF5FC",
+      "muted": "#C7CCDE",
+      "border": "#47516B",
+      "track": "#3A435A",
+      "primary": "#A5E3DF",
+      "on-primary": "#15313A",
+      "secondary": "#E9BCEE",
+      "tint": "#323E52"
+    },
+    "category": ["#94D7EA","#C9B3E2","#A2D9A6","#F4C394"],
+    "sequential": ["#334155","#456584","#628EAF","#90C5DF","#C5F2FC"],
+    "diverging": ["#DBB7EF","#906BAA","#33374B","#609471","#AFE9AD"]
+  },
+  "ink-dark": {
+    "name": "墨蓝学术 · 暗色",
+    "use": "暗场答辩、夜读长文",
+    "avoid": "白纸论文印刷",
+    "mode": "dark",
+    "ui": {
+      "paper": "#0D172C",
+      "card": "#162542",
+      "ink": "#E3EBFD",
+      "muted": "#B2C2E0",
+      "border": "#344B70",
+      "track": "#263D61",
+      "primary": "#A1C1FF",
+      "on-primary": "#0B224A",
+      "secondary": "#E9ADBF",
+      "tint": "#203457"
+    },
+    "category": ["#90B5F4","#D5A0D5","#77CFBF","#EBA67B"],
+    "sequential": ["#1D3354","#2A5086","#4D76B2","#87AAE2","#C7DCFF"],
+    "diverging": ["#E9A2B5","#A85D79","#263451","#5178B3","#AACBFF"]
+  },
+  "pine-dark": {
+    "name": "松林自然 · 暗色",
+    "use": "夜间生态看板、森林导览",
+    "avoid": "阳光直射下的地图",
+    "mode": "dark",
+    "ui": {
+      "paper": "#0B211C",
+      "card": "#14312A",
+      "ink": "#E4F4DD",
+      "muted": "#B3CEBB",
+      "border": "#35584A",
+      "track": "#25493D",
+      "primary": "#98DFAC",
+      "on-primary": "#0D3327",
+      "secondary": "#F0C383",
+      "tint": "#204235"
+    },
+    "category": ["#92C3EB","#F1A786","#87DEAC","#C3ADF3"],
+    "sequential": ["#193D32","#28634D","#448E69","#7EC18D","#CDEBB0"],
+    "diverging": ["#F4BD83","#B28052","#293C35","#4D956D","#9DE3A5"]
+  },
+  "clay-dark": {
+    "name": "陶土暖纸 · 暗色",
+    "use": "低照度展厅、人文夜读",
+    "avoid": "实物色彩校样",
+    "mode": "dark",
+    "ui": {
+      "paper": "#281A17",
+      "card": "#392722",
+      "ink": "#FFF0DB",
+      "muted": "#DCC0AB",
+      "border": "#63493D",
+      "track": "#513B31",
+      "primary": "#FFAC83",
+      "on-primary": "#491F12",
+      "secondary": "#91D7DB",
+      "tint": "#493128"
+    },
+    "category": ["#FFA483","#C4A9EF","#84CEBA","#F3C367"],
+    "sequential": ["#472A21","#79402D","#B55F3F","#E99661","#FFDBA4"],
+    "diverging": ["#95DDDF","#529398","#45322D","#BA704C","#FFAD80"]
+  },
+  "duo-dark": {
+    "name": "蓝橙对照 · 暗色",
+    "use": "暗场 A/B 对照、实验监控",
+    "avoid": "无基准的双色等级图",
+    "mode": "dark",
+    "ui": {
+      "paper": "#101622",
+      "card": "#1A2433",
+      "ink": "#F0F5FF",
+      "muted": "#BECCDE",
+      "border": "#364861",
+      "track": "#293951",
+      "primary": "#82B9FF",
+      "on-primary": "#0C234B",
+      "secondary": "#FFB36C",
+      "tint": "#203551"
+    },
+    "category": ["#79B6FF","#FFAB62","#65DAB9","#CAA0FA"],
+    "sequential": ["#152F55","#21549D","#387BE0","#71ABFF","#B4D8FF"],
+    "diverging": ["#79B6FF","#416FC2","#2C3440","#C36C27","#FFAB62"]
+  },
+  "polar-light": {
+    "name": "极昼亮色",
+    "use": "日间看板、冰雪主题信息图",
+    "avoid": "暗室长时监看",
+    "mode": "light",
+    "ui": {
+      "paper": "#EFFAFC",
+      "card": "#FAFEFF",
+      "ink": "#0D2D40",
+      "muted": "#365A6B",
+      "border": "#BEDCE4",
+      "track": "#DCEEF4",
+      "primary": "#006877",
+      "on-primary": "#FFFFFF",
+      "secondary": "#864508",
+      "tint": "#D5F2F6"
+    },
+    "category": ["#12628D","#724594","#126B4C","#985009"],
+    "sequential": ["#E6F9FC","#A9E3EA","#5AB9CE","#187F9F","#0B466A"],
+    "diverging": ["#95500D","#E5A660","#F7F9FA","#80BDDF","#125B88"]
   }
 }

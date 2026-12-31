@@ -1,4 +1,4 @@
 interface:
   display_name: "配色主题与图表色阶"
-  short_description: "为网页、图表、PPT 和信息图选择六套主题与数据色阶，检查对比度"
+  short_description: "为网页、图表、PPT 和信息图选择六系列明暗配色与数据色阶，检查对比度"
   default_prompt: "用 $color-harmony 为数据看板推荐主题，列出角色色值、图例并检查对比度。"

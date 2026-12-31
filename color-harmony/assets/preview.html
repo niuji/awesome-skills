@@ -2,93 +2,141 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>城市阅读节 · 配色工作台</title>
+<title>城市阅读节 · 明暗配色对照</title>
 <link rel="stylesheet" href="cima.css">
 <link rel="stylesheet" href="themes.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:var(--ch-ui-paper);color:var(--ch-ui-ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
-main{width:min(1080px,92%);margin:3vh auto 8vh}
-header,.tools,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{padding-bottom:20px;border-bottom:1px solid var(--ch-ui-border)}
-select,button,input{font:inherit;border:1px solid var(--ch-ui-muted);color:inherit;background:var(--ch-ui-card);padding:8px 12px;border-radius:8px;max-width:100%}
-button,select{cursor:pointer}
-:focus-visible{outline:3px solid var(--ch-ui-primary);outline-offset:3px}
-small,strong{color:var(--ch-ui-primary);font-weight:700;letter-spacing:.06em}
-h1,h2,p{margin:0}
-h1{font:700 clamp(30px,4.1vw,50px)/1.3 Georgia,"SimSun",serif;margin:16px 0;text-wrap:balance}
-h1 span,.hero p span{white-space:nowrap}
-p,output{color:var(--ch-ui-muted)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
-article{background:var(--ch-ui-card);border:1px solid var(--ch-ui-border);border-radius:20px;padding:clamp(18px,3vw,34px);min-width:0}
+body{margin:0;background:#eef0f2;color:#172737;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1360px,96%);margin:22px auto 60px}
+header,.controls,.modes,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:0 6px 20px}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:21px}
+header p{font-size:13px;color:#475569}
+button,select,input{font:inherit;color:inherit;max-width:100%}
+select,button,.modes label{cursor:pointer}
+select,.modes{background:white;border:1px solid #64748b;border-radius:12px;padding:4px}
+select{padding:9px 12px}
+.modes{gap:2px}
+.modes label{position:relative}
+.modes span{display:block;padding:5px 16px;border-radius:8px}
+.modes input{position:absolute;opacity:0;width:1px}
+.modes input:checked+span{color:white;background:#23384b}
+:focus-visible,.modes input:focus-visible+span{outline:3px solid var(--ch-ui-primary,#1254aa);outline-offset:3px}
+#views{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);max-width:1100px;margin:auto}
+#views.pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+.panel{container-type:inline-size;min-width:0;background:var(--ch-ui-paper);color:var(--ch-ui-ink);padding:clamp(14px,2vw,28px);border-radius:22px}
+.panel[data-mode=dark]{color-scheme:dark}
+.identity{margin-bottom:18px}
+h2{font-size:20px}
+small{color:var(--ch-ui-primary);font-weight:bold;letter-spacing:.065em}
+.identity code{font-size:13px;color:var(--ch-ui-muted)}
+.story{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+article{border:1px solid var(--ch-ui-border);border-radius:16px;padding:clamp(16px,4cqw,30px);background:var(--ch-ui-card);min-width:0}
 .hero{background:var(--ch-ui-tint)}
-#cta{background:var(--ch-ui-primary);color:var(--ch-ui-on-primary);font-weight:bold;border:0;margin-top:24px;padding:12px 20px}
-#times{margin-top:12px}
-.row{display:grid;grid-template-columns:3em 1fr 2em;align-items:center;margin-top:16px}
-.row div,i{border-radius:3px;height:16px;background:var(--ch-ui-track);display:block}
+.hero h3{font:700 clamp(24px,6.6cqw,44px)/1.35 Georgia,"SimSun",serif;margin:12px 0;text-wrap:balance}
+.hero span{white-space:nowrap}
+.hero p{text-wrap:balance}
+.panel p,output{color:var(--ch-ui-muted);font-size:14px}
+.cta{background:var(--ch-ui-primary);color:var(--ch-ui-on-primary);font-weight:bold;border:0;margin-top:18px;padding:10px 18px;border-radius:9px}
+.times{margin-top:12px}
+.chart h3{font-size:clamp(18px,4cqw,24px);margin-top:4px}
+.row{display:grid;grid-template-columns:3em 1fr 2em;align-items:center;margin-top:14px;font-size:15px}
+.row div,i{border-radius:4px;height:16px;background:var(--ch-ui-track);display:block}
 i{background:var(--bar)}
-[data-harmony="cima"] i{background:var(--pastel);border:2px solid var(--bar)}
-.row b{text-align:right}
-.tools{margin:28px 0 12px}
-input{width:8em;font-family:monospace}
-.line{margin:18px 0}
-.colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}
-.colors:first-of-type{grid-template-columns:repeat(10,1fr)}
-.colors button{padding:6px;font-size:14px}
-.colors span{display:block;height:32px;border-radius:4px;margin-bottom:4px}
-code{display:block}
-@media(max-width:1100px){.colors:first-of-type{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:740px){.grid{grid-template-columns:1fr}select{font-size:14px}}
-@media(max-width:550px){.colors,.colors:first-of-type{grid-template-columns:repeat(2,1fr)}}
+[data-harmony="cima"][data-mode="light"] i{background:var(--pastel);border:2px solid var(--bar)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.tools{margin-top:24px;padding-top:18px;border-top:1px solid var(--ch-ui-border)}
+.tools input{width:8em;font-family:monospace;padding:7px;border:1px solid var(--ch-ui-muted);background:var(--ch-ui-card);border-radius:7px}
+h4{font-size:15px;margin:20px 0 9px;text-wrap:balance}
+.colors{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:8px}
+.colors button{padding:5px;font-size:13px;background:var(--ch-ui-card);border:1px solid var(--ch-ui-muted);border-radius:9px}
+.colors button:hover{border-color:var(--ch-ui-primary);box-shadow:0 0 0 1px var(--ch-ui-primary)}
+.colors span{display:block;height:34px;border-radius:5px;margin-bottom:5px}
+.colors code{display:block;font-size:12px}
+@container(max-width:900px){.story{grid-template-columns:1fr}.colors.ui{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container(max-width:520px){.colors.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(max-width:386px){.colors,.colors.ui{grid-template-columns:repeat(2,minmax(0,1fr))}.colors.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){#views.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.controls,select,.modes{width:100%}.modes label{flex:1;text-align:center}.modes span{padding:6px 3px}}
 </style>
-<body data-harmony="cima">
+<body>
 <main>
-<header><strong>COLOR HARMONY　/　配色工作台</strong>
-<select aria-label="切换主题"><option value="cima">CIMA 淡彩 · 活动页、亲子信息图</option>
-<option value="ink">墨蓝学术 · 研究报告、长文与论文答辩</option>
-<option value="pine">松林自然 · 生态监测、户外指南</option>
-<option value="clay">陶土暖纸 · 人文展签、编辑型 PPT</option>
-<option value="duo">蓝橙对照 · 两组实验、相对目标差值</option>
-<option value="polar">极夜深色 · 暗室看板、夜间大屏</option></select></header>
-<section class="grid">
-<article class="hero"><small>城市阅读节　/　周六开放日</small>
-<h1>周末，<span>一起读本书</span></h1>
-<p>四间主题书房，已有 <span>240 人</span>预约。<span>每间限 100 人</span>，凭预约码入场。</p>
-<button id="cta" aria-expanded="false" aria-controls="times">查看开放时段　＋</button>
-<p id="times" hidden><span>上午 09:00–12:00</span>　<span>下午 14:00–17:00</span></p></article>
-<article><small>预约进度　/　单位为人</small><h2>绘本书房最受欢迎</h2>
-<div id="chart"></div></article></section>
-<div class="tools"><h2>取色</h2><div><output aria-live="polite">点击色块复制</output> <input aria-label="选中色值" readonly></div></div>
-<div id="palette"></div>
+<header>
+<div><h1>明暗配色对照</h1><p>城市阅读节　/　六个系列 · 十二套配色</p></div>
+<div class="controls">
+<select aria-label="配色系列">
+<option value="cima">CIMA 淡彩</option>
+<option value="ink">墨蓝学术</option>
+<option value="pine">松林自然</option>
+<option value="clay">陶土暖纸</option>
+<option value="duo">蓝橙对照</option>
+<option value="polar">极昼与极夜</option>
+</select>
+<div class="modes" role="radiogroup" aria-label="查看方式">
+<label><input type="radio" name="mode" value="light"><span>亮色</span></label>
+<label><input type="radio" name="mode" value="dark"><span>暗色</span></label>
+<label><input type="radio" name="mode" value="pair" checked><span>并排对照</span></label>
+</div></div>
+</header>
+<div id="views"></div>
 </main>
+<template>
+<section class="panel">
+<div class="identity between"><h2></h2><code></code></div>
+<div class="story">
+<article class="hero"><small>城市阅读节　/　周六开放日</small>
+<h3>周末，<span>一起读本书</span></h3>
+<p>四间主题书房，已有 <span>240 人</span>预约。<span>每间限 100 人</span>，<span>凭预约码入场。</span></p>
+<button class="cta" aria-expanded="false">查看开放时段　＋</button>
+<p class="times" hidden><span>上午 09:00–12:00</span>　<span>下午 14:00–17:00</span></p></article>
+<article class="chart"><small>预约进度　/　单位为人</small><h3>绘本书房最受欢迎</h3></article>
+</div>
+<div class="between tools"><h3>取色</h3><div><output aria-live="polite">点击色块复制</output> <input aria-label="选中色值" readonly></div></div>
+<div class="palette"></div>
+</section>
+</template>
 <script>
-const get = selector => document.querySelector(selector);
-const picker = get('select');
-const field = get('input');
-const statusText = get('output');
-get('#cta').onclick = e => {
-  const times = get('#times');
-  times.hidden = !times.hidden;
-  e.target.setAttribute('aria-expanded', String(!times.hidden));
-  e.target.textContent = times.hidden ? '查看开放时段　＋' : '收起开放时段　−';
-};
+const picker = document.querySelector('select');
+const views = document.querySelector('#views');
 const rooms = ['绘本','诗歌','自然','旅行'];
 const fills = ['blue','purple','leaf','apricot'];
-get('#chart').innerHTML = [84,68,52,36].map((n,i) =>
-  `<div class="row">${rooms[i]}<div><i style="width:${n}%;--bar:var(--ch-category-${i+1});--pastel:var(--cima-accents-${fills[i]})"></i></div><b>${n}</b></div>`).join('');
-function render() {
-  document.body.dataset.harmony = picker.value;
-  const styles = getComputedStyle(document.body);
+function panel(mode) {
+  const family = picker.value;
+  const dark = mode === 'dark';
+  const pastel = family === 'cima' && !dark;
+  const id = dark === (family === 'polar') ? family : family + '-' + mode;
+  const name = family === 'polar' ? (dark ? '极夜' : '极昼') : picker.selectedOptions[0].text;
+  const root = document.querySelector('template').content.firstElementChild.cloneNode(true);
+  root.dataset.harmony = family;
+  root.dataset.mode = mode;
+  views.append(root);
+  const get = sel => root.querySelector(sel);
+  get('h2').textContent = name + (dark ? ' · 暗色' : ' · 亮色');
+  get('h2').id = 'name-' + mode;
+  root.setAttribute('aria-labelledby',get('h2').id);
+  get('.identity code').textContent = id;
+  const times = get('.times'), cta = get('.cta');
+  times.id = 'hours-' + mode;
+  cta.setAttribute('aria-controls',times.id);
+  cta.onclick = () => {
+    times.hidden = !times.hidden;
+    cta.setAttribute('aria-expanded',String(!times.hidden));
+    cta.textContent = times.hidden ? '查看开放时段　＋' : '收起开放时段　−';
+  };
+  [84,68,52,36].forEach((n,i) => get('.chart').insertAdjacentHTML('beforeend',
+    `<div class="row">${rooms[i]}<div><i style="width:${n}%;--bar:var(--ch-category-${i+1});--pastel:var(--cima-accents-${fills[i]})"></i></div><b>${n}</b></div>`));
+  const styles = getComputedStyle(root);
+  const field = get('.tools input'), status = get('output');
   field.value = styles.getPropertyValue('--ch-ui-primary').trim();
-  statusText.textContent = '点击色块复制';
-  const palette = get('#palette');
-  palette.replaceChildren();
+  const palette = get('.palette');
   function strip(title,prefix,labels,keys) {
-    const heading = document.createElement('h3');
-    heading.className = 'line';
+    const heading = document.createElement('h4');
     heading.textContent = title;
     const row = document.createElement('div');
-    row.className = 'colors';
+    row.className = 'colors' + (labels.length === 10 ? ' ui' : labels.length === 6 ? ' six' : '');
+    row.style.setProperty('--count', labels.length);
     labels.forEach((label,i) => {
       const key = prefix + (keys ? keys[i] : i+1);
       const hex = styles.getPropertyValue(key).trim();
@@ -99,11 +147,11 @@ function render() {
         field.value = hex;
         try {
           await navigator.clipboard.writeText(hex);
-          statusText.textContent = '已复制 ' + label;
+          status.textContent = '已复制 ' + label;
         } catch {
           field.focus();
           field.select();
-          statusText.textContent = '请按 Ctrl/Cmd+C';
+          status.textContent = '请按 Ctrl/Cmd+C';
         }
       };
       row.append(button);
@@ -112,12 +160,18 @@ function render() {
   }
   strip('界面角色','--ch-ui-','纸面 卡片 正文 注释 分隔 底轨 主按钮 按钮字 次强调 选区'.split(' '),
     'paper card ink muted border track primary on-primary secondary tint'.split(' '));
-  if (picker.value === 'cima') strip('CIMA 原六色 · 蓝、紫、绿、杏填充条形','--cima-accents-',Array.from('蓝紫粉绿杏黄'),['blue','purple','pink','leaf','apricot','yellow']);
-  strip(picker.value === 'cima' ? '分类 · 深色描边，也可单独实填' : '分类 · 书房实填','--ch-category-',rooms);
+  strip(pastel ? '分类 · 深色描边，也可单独实填' : '分类 · 书房实填','--ch-category-',rooms);
   strip('顺序 · 预约率（低 → 高）','--ch-sequential-',['低 0%','25%','中 50%','75%','高 100%']);
-  strip('发散 · 较目标人数的差值','--ch-diverging-',['−40','−20','达标 0','+20','+40']);
+  strip('发散 · 较目标人数的差值（人）','--ch-diverging-',['−40','−20','达标 0','+20','+40']);
+  if (pastel) strip('CIMA 原六色 · 蓝、紫、绿、杏填充条形','--cima-accents-',Array.from('蓝紫粉绿杏黄'),['blue','purple','pink','leaf','apricot','yellow']);
 }
-picker.onchange = render;
+function render() {
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  views.classList.toggle('pair',mode === 'pair');
+  views.replaceChildren();
+  (mode === 'pair' ? ['light','dark'] : [mode]).forEach(panel);
+}
+document.querySelector('.controls').onchange = render;
 render();
 </script>
 </body></html>
