@@ -1,0 +1,163 @@
+/* Generated from themes.json by node scripts/verify.mjs --write */
+
+[data-harmony="cima"] {
+  --ch-ui-paper: #FCFAF6;
+  --ch-ui-card: #FFFFFF;
+  --ch-ui-ink: #1F3143;
+  --ch-ui-muted: #3D5165;
+  --ch-ui-border: #D3DDE0;
+  --ch-ui-track: #E5E9ED;
+  --ch-ui-primary: #256B75;
+  --ch-ui-on-primary: #FFFFFF;
+  --ch-ui-secondary: #7C558B;
+  --ch-ui-tint: #E1F4F7;
+  --ch-category-1: #205E78;
+  --ch-category-2: #67427F;
+  --ch-category-3: #37664B;
+  --ch-category-4: #8B492E;
+  --ch-sequential-1: #EFF9FC;
+  --ch-sequential-2: #B7DFED;
+  --ch-sequential-3: #77BAD3;
+  --ch-sequential-4: #408BA9;
+  --ch-sequential-5: #205E78;
+  --ch-diverging-1: #67427F;
+  --ch-diverging-2: #B39DCB;
+  --ch-diverging-3: #F6F6F6;
+  --ch-diverging-4: #93C594;
+  --ch-diverging-5: #37664B;
+}
+
+[data-harmony="ink"] {
+  --ch-ui-paper: #F2F5FA;
+  --ch-ui-card: #FFFFFF;
+  --ch-ui-ink: #101F39;
+  --ch-ui-muted: #465670;
+  --ch-ui-border: #CAD4E2;
+  --ch-ui-track: #E2E8F1;
+  --ch-ui-primary: #193D83;
+  --ch-ui-on-primary: #FFFFFF;
+  --ch-ui-secondary: #78425B;
+  --ch-ui-tint: #DFEBFF;
+  --ch-category-1: #264882;
+  --ch-category-2: #754477;
+  --ch-category-3: #136761;
+  --ch-category-4: #98502C;
+  --ch-sequential-1: #EDF3FF;
+  --ch-sequential-2: #B8CDEF;
+  --ch-sequential-3: #769ED9;
+  --ch-sequential-4: #3A67A8;
+  --ch-sequential-5: #102E60;
+  --ch-diverging-1: #883D56;
+  --ch-diverging-2: #D68F9F;
+  --ch-diverging-3: #F7F7F7;
+  --ch-diverging-4: #8FACDB;
+  --ch-diverging-5: #193D83;
+}
+
+[data-harmony="pine"] {
+  --ch-ui-paper: #F2F6ED;
+  --ch-ui-card: #FCFEF9;
+  --ch-ui-ink: #142E25;
+  --ch-ui-muted: #405D50;
+  --ch-ui-border: #C7D5C9;
+  --ch-ui-track: #DFEBDF;
+  --ch-ui-primary: #10583D;
+  --ch-ui-on-primary: #FFFFFF;
+  --ch-ui-secondary: #805418;
+  --ch-ui-tint: #DDEFD9;
+  --ch-category-1: #275274;
+  --ch-category-2: #89472F;
+  --ch-category-3: #186044;
+  --ch-category-4: #715599;
+  --ch-sequential-1: #EEF5DB;
+  --ch-sequential-2: #BCD9A5;
+  --ch-sequential-3: #78B787;
+  --ch-sequential-4: #368261;
+  --ch-sequential-5: #0A4637;
+  --ch-diverging-1: #85461B;
+  --ch-diverging-2: #DBA876;
+  --ch-diverging-3: #F8F8F8;
+  --ch-diverging-4: #88C1A1;
+  --ch-diverging-5: #10583D;
+}
+
+[data-harmony="clay"] {
+  --ch-ui-paper: #F9EFE2;
+  --ch-ui-card: #FFFAF2;
+  --ch-ui-ink: #37251E;
+  --ch-ui-muted: #694F43;
+  --ch-ui-border: #DBC8B7;
+  --ch-ui-track: #EFDFCF;
+  --ch-ui-primary: #96381F;
+  --ch-ui-on-primary: #FFFFFF;
+  --ch-ui-secondary: #305D61;
+  --ch-ui-tint: #F7DDC8;
+  --ch-category-1: #993C23;
+  --ch-category-2: #594679;
+  --ch-category-3: #286257;
+  --ch-category-4: #81590E;
+  --ch-sequential-1: #FFF0D8;
+  --ch-sequential-2: #F2C191;
+  --ch-sequential-3: #DF8856;
+  --ch-sequential-4: #B8532E;
+  --ch-sequential-5: #742411;
+  --ch-diverging-1: #235C65;
+  --ch-diverging-2: #8ABCC0;
+  --ch-diverging-3: #F9F9F9;
+  --ch-diverging-4: #E4A17E;
+  --ch-diverging-5: #96381F;
+}
+
+[data-harmony="duo"] {
+  --ch-ui-paper: #F6F7F9;
+  --ch-ui-card: #FFFFFF;
+  --ch-ui-ink: #152032;
+  --ch-ui-muted: #425067;
+  --ch-ui-border: #D4DBE4;
+  --ch-ui-track: #E5EBF2;
+  --ch-ui-primary: #064AC3;
+  --ch-ui-on-primary: #FFFFFF;
+  --ch-ui-secondary: #A33D00;
+  --ch-ui-tint: #E0EDFF;
+  --ch-category-1: #074EB2;
+  --ch-category-2: #AF4700;
+  --ch-category-3: #106858;
+  --ch-category-4: #704296;
+  --ch-sequential-1: #E9F2FF;
+  --ch-sequential-2: #A7C8FF;
+  --ch-sequential-3: #6399EE;
+  --ch-sequential-4: #2861CB;
+  --ch-sequential-5: #0B308B;
+  --ch-diverging-1: #074EB2;
+  --ch-diverging-2: #81B1F7;
+  --ch-diverging-3: #F7F7F7;
+  --ch-diverging-4: #FFAB66;
+  --ch-diverging-5: #AF4700;
+}
+
+[data-harmony="polar"] {
+  --ch-ui-paper: #0B1221;
+  --ch-ui-card: #142239;
+  --ch-ui-ink: #E7F2FF;
+  --ch-ui-muted: #AFC3DA;
+  --ch-ui-border: #334660;
+  --ch-ui-track: #273B55;
+  --ch-ui-primary: #6CE4ED;
+  --ch-ui-on-primary: #07232A;
+  --ch-ui-secondary: #FFC77E;
+  --ch-ui-tint: #1F3850;
+  --ch-category-1: #74C9FF;
+  --ch-category-2: #D6A7FF;
+  --ch-category-3: #74E1AB;
+  --ch-category-4: #FFBA70;
+  --ch-sequential-1: #233C56;
+  --ch-sequential-2: #295F80;
+  --ch-sequential-3: #388EAA;
+  --ch-sequential-4: #60C5D2;
+  --ch-sequential-5: #A3F8E9;
+  --ch-diverging-1: #FFC77E;
+  --ch-diverging-2: #BA7545;
+  --ch-diverging-3: #253245;
+  --ch-diverging-4: #407BA3;
+  --ch-diverging-5: #81DEFF;
+}

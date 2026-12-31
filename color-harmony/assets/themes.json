@@ -1,0 +1,128 @@
+{
+  "cima": {
+    "name": "CIMA 淡彩",
+    "use": "活动页、亲子信息图",
+    "avoid": "密集细线图",
+    "mode": "light",
+    "ui": {
+      "paper": "#FCFAF6",
+      "card": "#FFFFFF",
+      "ink": "#1F3143",
+      "muted": "#3D5165",
+      "border": "#D3DDE0",
+      "track": "#E5E9ED",
+      "primary": "#256B75",
+      "on-primary": "#FFFFFF",
+      "secondary": "#7C558B",
+      "tint": "#E1F4F7"
+    },
+    "category": ["#205E78","#67427F","#37664B","#8B492E"],
+    "sequential": ["#EFF9FC","#B7DFED","#77BAD3","#408BA9","#205E78"],
+    "diverging": ["#67427F","#B39DCB","#F6F6F6","#93C594","#37664B"]
+  },
+  "ink": {
+    "name": "墨蓝学术",
+    "use": "研究报告、长文与论文答辩",
+    "avoid": "需要多块鲜艳底色的海报",
+    "mode": "light",
+    "ui": {
+      "paper": "#F2F5FA",
+      "card": "#FFFFFF",
+      "ink": "#101F39",
+      "muted": "#465670",
+      "border": "#CAD4E2",
+      "track": "#E2E8F1",
+      "primary": "#193D83",
+      "on-primary": "#FFFFFF",
+      "secondary": "#78425B",
+      "tint": "#DFEBFF"
+    },
+    "category": ["#264882","#754477","#136761","#98502C"],
+    "sequential": ["#EDF3FF","#B8CDEF","#769ED9","#3A67A8","#102E60"],
+    "diverging": ["#883D56","#D68F9F","#F7F7F7","#8FACDB","#193D83"]
+  },
+  "pine": {
+    "name": "松林自然",
+    "use": "生态监测、户外指南",
+    "avoid": "绿色已专指通过状态的审批页",
+    "mode": "light",
+    "ui": {
+      "paper": "#F2F6ED",
+      "card": "#FCFEF9",
+      "ink": "#142E25",
+      "muted": "#405D50",
+      "border": "#C7D5C9",
+      "track": "#DFEBDF",
+      "primary": "#10583D",
+      "on-primary": "#FFFFFF",
+      "secondary": "#805418",
+      "tint": "#DDEFD9"
+    },
+    "category": ["#275274","#89472F","#186044","#715599"],
+    "sequential": ["#EEF5DB","#BCD9A5","#78B787","#368261","#0A4637"],
+    "diverging": ["#85461B","#DBA876","#F8F8F8","#88C1A1","#10583D"]
+  },
+  "clay": {
+    "name": "陶土暖纸",
+    "use": "人文展签、编辑型 PPT",
+    "avoid": "需中性白底比色的商品图录",
+    "mode": "light",
+    "ui": {
+      "paper": "#F9EFE2",
+      "card": "#FFFAF2",
+      "ink": "#37251E",
+      "muted": "#694F43",
+      "border": "#DBC8B7",
+      "track": "#EFDFCF",
+      "primary": "#96381F",
+      "on-primary": "#FFFFFF",
+      "secondary": "#305D61",
+      "tint": "#F7DDC8"
+    },
+    "category": ["#993C23","#594679","#286257","#81590E"],
+    "sequential": ["#FFF0D8","#F2C191","#DF8856","#B8532E","#742411"],
+    "diverging": ["#235C65","#8ABCC0","#F9F9F9","#E4A17E","#96381F"]
+  },
+  "duo": {
+    "name": "蓝橙对照",
+    "use": "两组实验、相对目标差值",
+    "avoid": "无基准的多级排序用双色分叉",
+    "mode": "light",
+    "ui": {
+      "paper": "#F6F7F9",
+      "card": "#FFFFFF",
+      "ink": "#152032",
+      "muted": "#425067",
+      "border": "#D4DBE4",
+      "track": "#E5EBF2",
+      "primary": "#064AC3",
+      "on-primary": "#FFFFFF",
+      "secondary": "#A33D00",
+      "tint": "#E0EDFF"
+    },
+    "category": ["#074EB2","#AF4700","#106858","#704296"],
+    "sequential": ["#E9F2FF","#A7C8FF","#6399EE","#2861CB","#0B308B"],
+    "diverging": ["#074EB2","#81B1F7","#F7F7F7","#FFAB66","#AF4700"]
+  },
+  "polar": {
+    "name": "极夜深色",
+    "use": "暗室看板、夜间大屏",
+    "avoid": "白纸打印、强光投影",
+    "mode": "dark",
+    "ui": {
+      "paper": "#0B1221",
+      "card": "#142239",
+      "ink": "#E7F2FF",
+      "muted": "#AFC3DA",
+      "border": "#334660",
+      "track": "#273B55",
+      "primary": "#6CE4ED",
+      "on-primary": "#07232A",
+      "secondary": "#FFC77E",
+      "tint": "#1F3850"
+    },
+    "category": ["#74C9FF","#D6A7FF","#74E1AB","#FFBA70"],
+    "sequential": ["#233C56","#295F80","#388EAA","#60C5D2","#A3F8E9"],
+    "diverging": ["#FFC77E","#BA7545","#253245","#407BA3","#81DEFF"]
+  }
+}

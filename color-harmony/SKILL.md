@@ -1,15 +1,46 @@
 ---
 name: color-harmony
-description: 为网页、图表、PPT 和信息图搭配 CIMA 淡彩。用户要淡彩配色、将 CIMA 六色映射到界面角色、导出对应 CSS 变量或检查这套配色的对比度时使用。
+description: 为网页、图表、PPT 和信息图搭配颜色，默认保留 CIMA 淡彩。用户需要主题切换、深色模式、分类配色、顺序或发散色阶、CSS 变量、HEX 或对比度检查时使用。
 ---
 
-# CIMA 淡彩
+# 配色主题与数据色阶
 
-仅提供 CIMA 一套。先确定承载信息的元素，再按角色分配色值。保留用户指定的内容、布局与品牌约束。只问配色时给出角色、HEX 和关键对比度；要求落地时把配色应用到目标文件。
+先保留用户指定的主题、品牌色、内容和布局。未指定时默认 CIMA，需要推荐时按任务选一套并说明理由。一页先用纸面、正文和一个主强调，第二强调只留给明确的对照。只问配色时给主题 ID、角色、HEX、图例和关键对比度。要求落地时应用到目标文件。
 
-[离线预览](assets/preview.html) 可直接打开，需与 [cima.css](assets/cima.css) 放在一起。程序读取 [cima.json](assets/cima.json)，颜色路径 `base.paper` 对应 CSS 变量 `--cima-base-paper`，其余同理。所有相对路径从本技能目录起算。
+[离线预览](assets/preview.html) 与同目录两份 CSS 一起打开。用同一场城市阅读节比较主题，点色块复制。[研究与边界](references/research.md) · [验证记录](references/verification.md)
 
-## 选色
+| ID 与名称 | 推荐 | 避免 |
+|---|---|---|
+| `cima` CIMA 淡彩 | 活动页、亲子信息图 | 密集细线图 |
+| `ink` 墨蓝学术 | 研究报告、长文与论文答辩 | 需要多块鲜艳底色的海报 |
+| `pine` 松林自然 | 生态监测、户外指南 | 绿色已专指通过状态的审批页 |
+| `clay` 陶土暖纸 | 人文展签、编辑型 PPT | 需中性白底比色的商品图录 |
+| `duo` 蓝橙对照 | 两组实验、相对目标差值 | 无基准的多级排序用双色分叉 |
+| `polar` 极夜深色 | 暗室看板、夜间大屏 | 白纸打印、强光投影 |
+
+## 调用
+
+相对路径从本技能目录起算。网页加载 [themes.css](assets/themes.css)，在容器设置 `data-harmony`，切换只改该属性。相邻或嵌套容器可独立取值。新接口须显式写 ID，默认写 `cima`。旧接口仍直接加载 [cima.css](assets/cima.css)，[cima.json](assets/cima.json) 的 `base.paper` 对应 `--cima-base-paper`。
+
+```html
+<link rel="stylesheet" href="assets/themes.css">
+<section data-harmony="polar" style="background:var(--ch-ui-paper);color:var(--ch-ui-ink)">
+  夜场预约
+  <button style="background:var(--ch-ui-primary);color:var(--ch-ui-on-primary)">选择时段</button>
+</section>
+```
+
+图表、PPT、信息图从 [themes.json](assets/themes.json) 按 ID 取 HEX。例如 `node -p "require('./assets/themes.json').duo.diverging"`。用墨蓝做答辩时，母版背景取 `ink.ui.paper`，标题取 `ink.ui.ink`，结论取 `ink.ui.primary`。数组从 0 起，CSS 从 1 起。
+
+- `ui` 中 paper、card、tint 是页面、卡片、选区底色，ink、muted 用于正文和注释。primary 实底配 on-primary，secondary 用于次强调文字。border 只作装饰，track 用作底轨。极夜单独配浅按钮和深字。
+- `category` 按类别绑定四种条色，如 `duo.category[0]` 对应 `--ch-category-1`。蓝橙实验组对照只用前两色，直接标组名并区分点形、线型。跨图锁定映射，勿按排序重新着色。
+- `sequential` 从低到高五级，图例标 0%、25%、50%、75%、100%。浅主题逐级变暗，极夜逐级变亮。例 `--ch-sequential-3` 为中档。
+- `diverging` 从负到正，例为实际减目标，−40、−20、0、+20、+40 人，`--ch-diverging-3` 表示达标。按实际量程标单位和分界。无有意义的中点时用顺序色阶。
+- 色阶用于填色。数字放在卡片底上，补充符号、长度或纹理，尤其不能只靠红绿。检查实际尺寸和灰度效果，必要边界逐对验算。勿把界面强调色自动当成数据等级。
+
+运行 `node scripts/verify.mjs` 校验所有主题。编辑 JSON 后用 `node scripts/verify.mjs --write` 重新生成 themes.css，再复核预览与实际成品。
+
+## CIMA 兼容用法
 
 - 背景用暖白 `base.paper`，中性卡片用白色 `base.card`，选区用浅青 `base.tint`。
 - 标题和正文用 `base.ink`，注释用 `base.muted`。彩色卡片用 `cards` 浅底配同名 `text` 深色数字。六色实底统一用 `base.ink`。
