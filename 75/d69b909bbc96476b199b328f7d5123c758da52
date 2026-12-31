@@ -1,0 +1,27 @@
+color-harmony/SKILL.md
+  s_3383828c51ea8a::t_06d1d3b198d67c 21-27,66,72,76-78
+color-harmony/references/verification.md
+  s_3383828c51ea8a::t_b48495feb970ba 14,17-18
+color-harmony/scripts/verify.mjs
+  s_3383828c51ea8a::t_b48495feb970ba 55-57
+color-harmony/references/research.md
+  s_3383828c51ea8a::t_06d1d3b198d67c 5-7,10-14,20-24
+color-harmony/assets/preview.html
+  s_3383828c51ea8a::t_d17f9e8c4b36dd 19-20,29-30,36,40-42,55-56,58,76,78,115-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "75d69b909bbc96476b199b328f7d5123c758da52",
+  "prompts": {},
+  "sessions": {
+    "s_3383828c51ea8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ca28-9cf6-7311-a5a1-e20593dbe6eb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yxjiang <yxjiang@trip.com>"
+    }
+  }
+}
