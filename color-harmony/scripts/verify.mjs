@@ -52,6 +52,9 @@ for (const [id, theme] of Object.entries(themes)) {
     check('control',ui.primary,bg,3);
   }
   check('button',ui['on-primary'],ui.primary,4.5);
+  if (id === 'cima') {
+    legacy.fills.forEach((key,i) => check('outline',category[i],legacy.accents[key],3));
+  }
   for (const fg of category) {
     check('bar',fg,ui.card,3);
     check('bar',fg,ui.track,3);
